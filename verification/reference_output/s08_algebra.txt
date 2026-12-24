@@ -1,0 +1,9 @@
+N=2: tr(KK) 0.0e+00; [K,K] 0.0e+00; sum phi^2 2.2e-16; P=(1+K.K)/N 0.0e+00; i[P,K_x]=-j_x 0.0e+00; j=-iP(K-K') 0.0e+00; contact identity 4.4e-16; tr(j^a j^b)=2 delta 0.0e+00; max||j||/sqrt(2N)=1.000
+   ring L=7: continuity 0.0e+00; i[H,Y_w] 8.9e-16 (largest entry 8.63); ||Y||^2 - sum w^2 4.4e-16; <Y,J> - sqrt2 w(1) 0.0e+00
+N=3: tr(KK) 2.2e-16; [K,K] 1.8e-15; sum phi^2 4.4e-16; P=(1+K.K)/N 2.2e-16; i[P,K_x]=-j_x 4.4e-16; j=-iP(K-K') 4.4e-16; contact identity 4.4e-16; tr(j^a j^b)=2 delta 8.9e-16; max||j||/sqrt(2N)=1.000
+   ring L=6: continuity 8.9e-16; i[H,Y_w] 9.4e-16 (largest entry 1.93); ||Y||^2 - sum w^2 0.0e+00; <Y,J> - sqrt2 w(1) 1.1e-16
+N=4: tr(KK) 4.4e-16; [K,K] 8.9e-16; sum phi^2 4.4e-16; P=(1+K.K)/N 4.4e-16; i[P,K_x]=-j_x 8.9e-16; j=-iP(K-K') 8.9e-16; contact identity 8.9e-16; tr(j^a j^b)=2 delta 2.2e-15; max||j||/sqrt(2N)=1.000
+   ring L=5: continuity 8.9e-16; i[H,Y_w] 4.4e-16 (largest entry 1.41); ||Y||^2 - sum w^2 4.4e-16; <Y,J> - sqrt2 w(1) 3.5e-17
+N=5: tr(KK) 4.4e-16; [K,K] 8.9e-16; sum phi^2 2.2e-16; P=(1+K.K)/N 4.4e-16; i[P,K_x]=-j_x 8.9e-16; j=-iP(K-K') 8.9e-16; contact identity 8.9e-16; tr(j^a j^b)=2 delta 1.8e-15; max||j||/sqrt(2N)=1.000
+   ring L=5: continuity 1.3e-15; i[H,Y_w] 8.9e-16 (largest entry 3.43); ||Y||^2 - sum w^2 5.6e-16; <Y,J> - sqrt2 w(1) 2.2e-16
+PASS

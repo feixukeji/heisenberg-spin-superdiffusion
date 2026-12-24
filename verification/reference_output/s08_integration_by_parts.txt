@@ -1,0 +1,5 @@
+Y(t) - Y = F(t) - int G: 9.244288615784083e-11   size of Y(t) - Y: 2.3385375686330083
+Gram matrix of a covariant family, distance from a multiple of 1: 6.088160883005605e-16
+component 0: (P*K_y) 1.8e-16; (P*j_y) 7.1e-16
+component 7: (P*K_y) 3.5e-16; (P*j_y) 1.8e-16
+PASS

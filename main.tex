@@ -1,0 +1,1138 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=1.15in]{geometry}
+\usepackage{enumitem,booktabs,array}
+\usepackage{microtype}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\usepackage{xcolor}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\setlist[enumerate]{label=\textup{(\alph*)},leftmargin=2.3em,itemsep=2pt}
+\setlist[itemize]{leftmargin=1.6em,itemsep=2pt}
+
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\id}{\mathbf 1}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\bS}{\mathbf S}
+\newcommand{\bj}{\mathbf j}
+\newcommand{\bm}{\mathbf m}
+\newcommand{\bK}{\mathbf K}
+\newcommand{\bet}{\boldsymbol\eta}
+\newcommand{\ba}{\mathbf a}
+\newcommand{\bP}{\mathbf P}
+\newcommand{\bQ}{\mathbf Q}
+\newcommand{\bR}{\mathbf R}
+\newcommand{\bW}{\mathbf W}
+\newcommand{\bs}{\boldsymbol\sigma}
+\newcommand{\sS}{\mathsf S}
+\newcommand{\bsS}{\boldsymbol{\mathsf S}}
+\newcommand{\bX}{\boldsymbol{\mathsf X}}
+\newcommand{\Rm}{\mathsf R}
+\newcommand{\Lx}{\mathcal L}
+\newcommand{\TT}{\mathbb T}
+\newcommand{\cY}{\mathcal Y}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\J}{\mathsf J}
+\newcommand{\Es}{E^{*}}
+\newcommand{\Ds}{D^{*}}
+\newcommand{\Bad}{\mathcal B}
+\newcommand{\negl}{O(T^{-\infty})}
+
+\title[Spin superdiffusion in the Heisenberg chain]{Spin superdiffusion in the infinite-temperature Heisenberg chain: the diffusion constant is infinite}
+\author{Xulei Sun}
+\address{Yale University}
+\email{xulei.sun@yale.edu}
+
+\begin{document}
+
+\begin{abstract}
+We prove that spin transport in the isotropic spin-$\tfrac12$ Heisenberg chain at infinite temperature and zero magnetisation is superdiffusive. Let $D(t)$ be the finite-time Green--Kubo integral of the spin current, so that $tD(t)=\sum_x x^2\tr\bigl(S^z_x(t)S^z_0\bigr)$ measures the mean-square spreading of a spin fluctuation. We show that $D(t)\ge c\ln t$ for every sufficiently large $t$. Hence the spin diffusion constant is infinite and the mean-square displacement grows faster than linearly in time. We also prove power laws. For every $\delta>0$ and every large $T$, $\max_{t\le T}D(t)\ge T^{1/4-\delta}$, and the average of $D$ over $[T,2T]$ is at least $T^{1/5-\delta}$. The times in $[0,T]$ with $D(t)<t^{\eps}$, $\eps<1/5$, have total length at most $T^{3/4+5\eps/4+\delta}$. For every $b<2-\sqrt3$ there are arbitrarily large times with $D(t)\ge t^{b}$. These power laws hold for every $\mathrm{SU}(N)$ permutation chain. The logarithmic bound uses exactly conserved charges of the Heisenberg chain on a ring. The power laws use only a bilocal charge of Yangian type, cut off at a finite distance, together with light-cone estimates; for spin $\tfrac12$ they are formally verified in Lean~4.
+\end{abstract}
+
+\maketitle
+\setcounter{tocdepth}{1}
+\tableofcontents
+
+\section{Introduction}\label{sec:intro}
+
+\subsection{The problem}
+How fast does a conserved quantity spread in a many-body quantum system at high temperature? In a diffusive system the mean-square width of a fluctuation grows linearly in time, and the diffusion constant given by the Green--Kubo formula is finite. The isotropic spin-$\tfrac12$ Heisenberg chain is a basic example where this is believed to fail. Numerical work~\cite{Z11,LZP19}, neutron scattering~\cite{Sch21} and experiments with cold atoms~\cite{Wei22} indicate that at infinite temperature spin fluctuations spread over a distance of order $t^{2/3}$, so that the effective diffusion coefficient grows like $t^{1/3}$. The conjectured scaling limit is that of the Kardar--Parisi--Zhang universality class~\cite{LZP19,BGI21}. Theoretical explanations use the integrability of the model, through the thermodynamic Bethe ansatz and hydrodynamic arguments~\cite{IDMP18,GV19}.
+
+This paper gives mathematical proofs that the diffusion coefficient of the Heisenberg chain diverges, with explicit lower bounds on its growth.
+
+\subsection{The model}
+The sites are $x\in\Z$, each carrying $\C^2$, and $\bS_x=(S^1_x,S^2_x,S^3_x)=\bs_x/2$, where $\bs_x$ are the Pauli matrices at site $x$. The formal Hamiltonian is $H=J\sum_x\bS_x\cdot\bS_{x+1}$ with $J\neq0$. We write $\tr$ for the normalised trace, which is the infinite-temperature state, and $\alpha_t$ for the Heisenberg evolution $A\mapsto e^{iHt}Ae^{-iHt}$ of local observables (Lemma~\ref{lem:LR}). The spin current
+\[
+ j_x=J\,(S^1_xS^2_{x+1}-S^2_xS^1_{x+1})
+\]
+satisfies the continuity equation $i[H,S^3_x]=j_{x-1}-j_x$. We define the current correlation function and the finite-time Green--Kubo integral by
+\begin{equation}\label{eq:D}
+ C(s)=\sum_{x\in\Z}\tr\bigl(\alpha_s(j_x)\,j_0\bigr),\qquad D(t)=\int_{-t}^{t}\Bigl(1-\frac{\abs s}{t}\Bigr)C(s)\,ds\qquad(t>0),
+\end{equation}
+and we put $E(t)=tD(t)$. The series converges absolutely, and $C$ is a continuous, even, positive definite function (Lemma~\ref{lem:corr}). By Lemma~\ref{lem:msd},
+\begin{equation}\label{eq:msd}
+ E(t)=\sum_{x\in\Z}x^2\,\tr\bigl(\alpha_t(S^3_x)\,S^3_0\bigr).
+\end{equation}
+Since $\sum_x\tr(\alpha_t(S^3_x)S^3_0)=\frac14$, the mean-square displacement of the normalised correlation profile is $4tD(t)$, and the diffusion constant in the usual normalisation is $2\lim_{t\to\infty}D(t)$ when the limit exists. We say that spin transport is \emph{superdiffusive} if $E(t)/t=D(t)\to\infty$.
+
+If $D_J$ denotes the quantity \eqref{eq:D} for the coupling $J$, then $D_J(t)=\abs J\,D_1(\abs Jt)$, because $j$ scales like $J$, the time like $J^{-1}$, and $C$ is even. \emph{From now on $J=1$.}
+
+\subsection{Main results}
+\begin{theorem}[Divergence of the diffusion coefficient]\label{thm:log}
+We have
+\[
+ \liminf_{t\to\infty}\frac{D(t)}{\ln t}\ge2\times10^{-5}.
+\]
+In particular $D(t)\to\infty$ as $t\to\infty$.
+\end{theorem}
+
+The remaining bounds are power laws. They involve the running maxima
+\[
+ \Es(T)=\max_{0\le t\le T}E(t),\qquad\Ds(T)=\max_{0<t\le T}D(t),
+\]
+which exist because $E$ is continuous and $D(t)\to0$ as $t\to0$.
+
+\begin{theorem}[Power-law lower bounds]\label{thm:power}
+For every $\delta\in(0,1)$ there is $T_0(\delta)$ such that for all $T\ge T_0(\delta)$:
+\begin{gather}
+ D(T)\,\Ds(T)\ge T^{\frac12-\delta},\qquad E(T)\,\Es(T)^{2/3}\ge T^{2-\delta},\label{eq:products}\\
+ \Ds(T)\ge T^{\frac14-\delta},\qquad\Es(T)\ge T^{\frac65-\delta},\label{eq:maxima}\\
+ \frac1T\int_T^{2T}D(t)\,dt\ge T^{\frac15-\delta},\qquad\int_0^\infty e^{-t/T}\,tD(t)\,dt\ge T^{\frac{11}5-\delta}.\label{eq:avgbounds}
+\end{gather}
+In particular every interval $[T,2T]$ with $T\ge T_0(\delta)$ contains a time $t$ with $D(t)\ge\frac12t^{\frac15-\delta}$.
+\end{theorem}
+
+\begin{theorem}[Exceptional times]\label{thm:bad}
+For $\eps>0$ let $\Bad_\eps=\{t>0:\ D(t)<t^{\eps}\}$.
+\begin{enumerate}
+\item Let $0<\eps<\frac15$ and $\delta>0$. For all large $T$,
+\[
+ \abs{\Bad_\eps\cap[0,T]}\le T^{\frac34+\frac54\eps+\delta},
+\]
+and every subinterval of $[0,2T]$ of length at least $T^{\frac34+\frac54\eps+2\delta}$ contains a time with $D(t)\ge t^\eps$. If a large $T$ belongs to $\Bad_\eps$, then $\Ds(T)\ge T^{\frac12-\eps-\delta}$ and $\Es(T)\ge T^{\frac32(1-\eps)-\delta}$.
+\item Let $0<\eps<\frac1{20}$ and $0<\delta<\frac1{100}$. If $S$ is large and $S\in\Bad_\eps$, then $D(t)\ge t^\eps$ for every $t\in\bigl[S^{\frac43+2\eps+2\delta},\,S^{2-8\eps-5\delta}\bigr]$. More precisely, every $t>S$ in $\Bad_\eps$ satisfies $t^{\frac32(1-\eps)-\delta}\le4\Es(S)$ or $t>S^{2-8\eps-5\delta}$.
+\item Let $0<\eps<\frac1{25}$ and $0<\delta<\frac1{100}$. For every large $X$ there is $Y\in[X,X^{2+3\eps+3\delta}]$ such that $D(t)\ge t^\eps$ for every $t\in[Y,\,Y^{\frac32-9\eps-6\delta}]$.
+\end{enumerate}
+\end{theorem}
+
+Part (a) says that the times at which $D(t)$ is smaller than a small power have density zero. Parts (b) and (c) give long time intervals on which the power-law bound holds at every single time.
+
+\begin{theorem}[A larger exponent along a sequence of times]\label{thm:larger}
+Let $\frac15\le b<2-\sqrt3$ and $\theta>\frac1{1-2b}$. For every large $X$ there is $t\in[X,X^\theta]$ with
+\[
+ D(t)\ge t^b\qquad\text{and}\qquad\frac1t\int_t^{2t}D(s)\,ds\ge\frac{t^b}{100}.
+\]
+Consequently $\limsup_{t\to\infty}\ln D(t)/\ln t\ge2-\sqrt3=0.2679\ldots$
+\end{theorem}
+
+\subsubsection*{$\mathrm{SU}(N)$ permutation chains}
+Let $N\ge2$, let every site carry $\C^N$, and let $H=\sum_xP_{x,x+1}$, where $P_{xy}$ exchanges the states at $x$ and $y$. A \emph{charge} is $\sum_xK_x$ with $K$ a traceless Hermitian $N\times N$ matrix, normalised by $\tr K^2=1$. Its current is $j_x=-i[P_{x,x+1},K_x]$, which satisfies $i[H,K_x]=j_{x-1}-j_x$, and $C$, $D$, $E$, $\Ds$, $\Es$ are defined as above with the Heisenberg evolution of $H$. They do not depend on the choice of $K$ (Lemma~\ref{lem:schur}), and $tD(t)=\sum_xx^2\tr(\alpha_t(K_x)K_0)$. For $N=2$ this is the spin-$\tfrac12$ chain in another normalisation. For $N=3$ it is the spin-1 chain with interaction $\bS\cdot\bS'+(\bS\cdot\bS')^2-1$.
+
+\begin{theorem}[$\mathrm{SU}(N)$ chains]\label{thm:sun}
+There are thresholds $T_0$, depending on the parameters $\delta,\eps,b,\theta$ but not on $N$, such that the permutation chain satisfies: Theorem~\ref{thm:power} for $T\ge\max(T_0,\sqrt N)$; Theorem~\ref{thm:bad} for $T,S,X\ge\max(T_0,N)$; and Theorem~\ref{thm:larger} for $X\ge\max(T_0,\sqrt N)$.
+\end{theorem}
+
+If the Hamiltonian is $J\sum_xP_{x,x+1}$ plus a constant and the charge density $k$ has $\tr k^2=\kappa$, then the corresponding diffusion coefficient is $\kappa\abs J\,D(\abs Jt)$. The theorem therefore covers every $\mathrm{su}(N)$ charge, for either sign of $J$.
+
+\subsection{Relation to earlier work}\label{ssec:previous}
+\emph{Physics.} Superdiffusion at the isotropic point was observed numerically in~\cite{Z11} and linked to Kardar--Parisi--Zhang scaling in~\cite{LZP19}. Gopalakrishnan and Vasseur~\cite{GV19} derived $D(t)\sim t^{1/3}$ from a kinetic theory of quasiparticles. Ilievski, De~Nardis, Medenjak and Prosen~\cite{IDMP18} evaluated the lower bound of~\cite{MKP17} with the thermodynamic Bethe ansatz and found that it diverges logarithmically; they also discuss $\mathrm{SU}(N)$ chains. The exponent $3/2$ for the dynamical scaling of $\mathrm{SU}(N)$ and other chains with non-abelian symmetry is predicted in~\cite{IDGVW21} and supported by numerics~\cite{DM20,Y22,MDSVPZ26}. See~\cite{BGI21,B21} for reviews.
+
+\emph{Lower bounds on diffusion constants.} The charge on which our power laws rest is not new. For the open chain, $\sum_{x<y}(\bS_x\times\bS_y)^3$ commutes with $H$ up to boundary terms. Prosen~\cite{P14} used it to prove that the diffusion constant of the isotropic chain is bounded below by a positive constant, assuming that the Green--Kubo integrals converge. It is the first-level generator of the Yangian, restricted to a finite chain; the corresponding identity for $\mathrm{su}(N)$ permutation chains is in Bernard's lectures~\cite[Sec.~2]{B93}. Medenjak, Karrasch and Prosen~\cite{MKP17} bounded the diffusion constant from below by the curvature of the Drude weight, under assumptions listed in their supplemental material. Doyon~\cite{D22} developed lower bounds on diffusive and superdiffusive behaviour from extensive charges. In Appendix~H of that paper, charges of Prosen type give the Kardar--Parisi--Zhang exponent under assumptions on the scaling of correlations. The mechanism there is the one we use: a truncated charge stays conserved for longer when the effect of its boundaries spreads slowly. Ilievski and Prosen~\cite{IP13} proved lower bounds on Drude weights from almost conserved charges.
+
+\emph{Other rigorous results on anomalous transport.} For one-dimensional classical lattices with conserved momentum and non-vanishing pressure, Prosen and Campbell~\cite{PC00} showed that the thermal conductivity diverges. For asymmetric exclusion processes, superdiffusivity of order $t^{1/4}$ and $t^{1/3}$ in the sense of Laplace transforms was proved in~\cite{LQSY04,QV07}, and two-sided pointwise bounds of order $t^{1/3}$ in~\cite{BS10}; see also~\cite{BG14} for a perturbed Hamiltonian chain. For a class of open quantum spin chains, a positive lower bound on spin diffusion is proved in~\cite{AD26}.
+
+\emph{Recent public announcements.} A Lean development merged into a public repository in December 2026~\cite{TM26} states that, for the infinite isotropic chain and at arbitrarily late times $t$, the second moment of the positive part of the symmetrised spin correlation is at least of order $t^{6/5}/(\ln t)^2$. This bounds the second moment of the absolute value of the correlation along a sequence of times; the signed moment~\eqref{eq:msd} is left open there. Theorem~\ref{thm:power} gives the exponent $6/5$ for the signed moment $E=tD$ itself, for the maximum up to every time and for the average over every dyadic interval, and Theorems~\ref{thm:log} and~\ref{thm:bad} give bounds at all or at almost all times. Unrefereed research notes~\cite{XXX26} state lower bounds for $\sum_x\abs x\,\tr(S^3_x(t)S^3_0)$ and the divergence of the current response at wave number $k$ and frequency $k^{\gamma}$, $1<\gamma<3/2$, as $k\to0$. These are quantities different from $D(t)$.
+
+\emph{What is new here.} The bound $D(t)\ge c\ln t$ for every large $t$, and with it the divergence of $D$; power-law lower bounds for $D$ itself; the truncation of the bilocal charge at a variable distance, with a bound on its variation in terms of $D$; and the power laws for $\mathrm{SU}(N)$ chains. We are not aware of an earlier proof that $D(t)\to\infty$, or of an earlier power-law lower bound for $D(t)$, in a quantum chain. Some ingredients of Theorem~\ref{thm:log} are known in other forms. The charges and the closed form of their Gram matrix are in~\cite{IMP15}, where a proof of the closed form is left for later; a spectral gap of the relevant transfer operator was proved there for small auxiliary spin; and the overlap of the current with the charges was conjectured in~\cite{MKP17}. We give proofs of the versions we need.
+
+\subsection{Ideas of the proofs}
+Consider first the power laws. For a function $w$ of the distance, let
+\[
+ \cY=\sum_x\sum_{r\ge1}w(r)\,(\bS_x\times\bS_{x+r})^3 .
+\]
+We take $w(r)=1$ for $r\le\ell$ and $w(r)=0$ for $r\ge2\ell$, with a gradual transition in between. Three facts are used, all on a long ring.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item The commutator $[H,\cY]$ contains only products of spins at distance at least $\ell$. By the light cone, the overlap of $\cY$ with the total current at time $s$ therefore keeps its initial value for $\abs s\le\ell/44$.
+\item In one light-cone time $s_0=\ell/44$ the operator $\cY$ changes only through the spin currents that cross windows of width of order $\ell$. Hence its mean-square change per site is at most of order $\Es(s_0)/\ell$, up to a factor that grows more slowly than any power of $T$.
+\item So the average of $\cY$ over $[0,s_0]$ is almost conserved up to time $T$ if $\Es(\ell)\,\Es(T)\ll\ell^3$, and then the Cauchy--Schwarz inequality gives $E(T)\gtrsim T^2/\ell$.
+\end{enumerate}
+Slow transport up to time $T$ makes $\cY$ nearly conserved for a long time, and this forces fast transport. Taking $\ell$ of order $\Es(T)^{2/3}$ gives the second bound in~\eqref{eq:products}. Theorems~\ref{thm:power}--\ref{thm:larger} follow from this inequality and the positive definiteness of $C$. No integrability beyond the identity behind (i) is used. For $\mathrm{SU}(N)$ the cross product is replaced by the structure constants.
+
+For the logarithmic bound we work on a ring of length $L$ proportional to $t$, as in~\cite{MKP17}. If an operator $Q$ is translation invariant and commutes with $H$ and with the total spin $M=\sum_xS^3_x$, the Cauchy--Schwarz inequality gives
+\[
+ D(t)\gtrsim\frac{t}{L}\,\frac{\abs{\tr(j_0MQ)}^2}{L^{-2}\tr(Q^\dagger M^2Q)} .
+\]
+We take $Q=\sum_{a=2}^Ac_aX_a$, where $X_a$ is the conserved charge obtained from a transfer matrix with an auxiliary spin $(a-1)/2$~\cite{IMP15}; a transfer matrix is the trace, over an auxiliary space, of a product of one operator for each site. The numerator is $(\sum_a1/a)^2/144$ and the denominator is at most of order $\sum_a1/a$, so the quotient is of order $\ln A$. One may take $A$ equal to a small power of $t$. The main estimate that permits this is a spectral gap, polynomial in $1/(ab)$, for the transfer operator that governs the overlaps of $X_a$ and $X_b$.
+
+\subsection{Organisation}
+Section~\ref{sec:prelim} contains the light-cone estimate and properties of $C$. Sections~\ref{sec:charge}--\ref{sec:cons} prove Theorems~\ref{thm:power}--\ref{thm:larger}, and Section~\ref{sec:sun} proves Theorem~\ref{thm:sun}. Sections~\ref{sec:transfer}--\ref{sec:log} prove Theorem~\ref{thm:log}; they are independent of Sections~\ref{sec:charge}--\ref{sec:sun}. Section~\ref{sec:cond} collects conditional results and examples showing the limits of the method. Section~\ref{sec:lean} describes the formal verification, and Section~\ref{sec:open} lists open problems.
+
+\section{Finite chains, light cone and positivity}\label{sec:prelim}
+
+The spin chain and the permutation chain need the same facts, so we state them for a general chain. Let each site carry $\C^n$, let $h$ be a Hermitian operator on $\C^n\otimes\C^n$ with operator norm $\norm h_{\mathrm{op}}\le v/4$, and let $h_x$ be its copy on the sites $x,x+1$. Write $\norm A_2=(\tr A^\dagger A)^{1/2}$. For the spin chain $h=\bS\cdot\bS'$, $\norm h_{\mathrm{op}}=\frac34$ and $v=3$; for the permutation chain $h=P$ and $v=4$. Put
+\[
+ \delta_k(t)=\frac{(v\abs t)^{k+1}}{(k+1)!}.
+\]
+
+\subsection{Light cone}
+\begin{lemma}\label{lem:LR}
+Let $A$ be supported on the sites $\{0,1\}$, let $k\ge0$, let $H_k=\sum_{x=-k}^kh_x$ and $\alpha^k_t(A)=e^{iH_kt}Ae^{-iH_kt}$. Let $\widetilde H$ be either a sum of distinct bonds $h_x$, $x\in\Z$, containing $h_{-k},\dots,h_k$, or the Hamiltonian of a periodic chain of length $L\ge2k+4$. Then, for the operator norm and for the norm $\norm\cdot_2$,
+\[
+ \norm{e^{i\widetilde Ht}Ae^{-i\widetilde Ht}-\alpha^k_t(A)}\le\norm A\,\delta_k(t).
+\]
+Consequently $\alpha_t(A)=\lim_{k\to\infty}\alpha^k_t(A)$ exists and $\norm{\alpha_t(A)-\alpha^k_t(A)}\le\norm A\,\delta_k(t)$.
+\end{lemma}
+\begin{proof}
+Take $t>0$. Differentiating $e^{iGs}e^{iG'(t-s)}Ae^{-iG'(t-s)}e^{-iGs}$ in $s$ gives, for finite-dimensional Hamiltonians $G,G'$,
+\begin{equation}\label{eq:duhamel}
+ e^{iGt}Ae^{-iGt}-e^{iG't}Ae^{-iG't}=i\int_0^te^{iGs}\bigl[G-G',e^{iG'(t-s)}Ae^{-iG'(t-s)}\bigr]e^{-iGs}\,ds .
+\end{equation}
+We first prove $\norm{\alpha^{k+1}_t(A)-\alpha^k_t(A)}\le\norm A\delta_k(t)$ by induction, with $G=H_{k+1}$, $G'=H_k$ and $G-G'=h_{-k-1}+h_{k+1}$. For $k=0$ the right side of \eqref{eq:duhamel} has norm at most $t\cdot2\cdot2\cdot\frac v4\norm A=vt\norm A$. For $k\ge1$ the operator $\alpha^{k-1}_u(A)$ lives on $\{-k+1,\dots,k\}$ and commutes with $h_{-k-1}$ and $h_{k+1}$, so $\alpha^k_u(A)$ may be replaced by $\alpha^k_u(A)-\alpha^{k-1}_u(A)$ inside the commutator. The induction hypothesis gives
+\[
+ \norm{\alpha^{k+1}_t(A)-\alpha^k_t(A)}\le\int_0^tv\,\norm A\,\delta_{k-1}(u)\,du=\norm A\,\delta_k(t).
+\]
+For general $\widetilde H$ apply \eqref{eq:duhamel} with $G=\widetilde H$, $G'=H_k$. Only the two bonds next to $\{-k,\dots,k+1\}$ in $\widetilde H-H_k$ fail to commute with $\alpha^k_u(A)$, and they commute with $\alpha^{k-1}_u(A)$; on a ring this uses $L\ge2k+4$. The same estimate applies. Taking $\widetilde H=H_{k'}$ with $k'>k$ shows that $\alpha^k_t(A)$ is a Cauchy sequence and gives the last bound.
+\end{proof}
+The same statements hold for operators on $\{x,x+1\}$ after translation. For operators $A,A'$ with finite support, cyclicity of the trace in finite volume gives $\tr(\alpha_t(A)A')=\tr(A\,\alpha_{-t}(A'))$.
+
+\subsection{The correlation function}
+Let $j$ be a Hermitian operator on two neighbouring sites whose partial traces over either site vanish, $j_x$ its translates, and
+\[
+ C(s)=\sum_{x\in\Z}\tr\bigl(\alpha_s(j_x)j_0\bigr),\qquad C_L(s)=\sum_{x\in\Z/L}\tr\bigl(\alpha^{(L)}_s(j_x)j_0\bigr),
+\]
+where $\alpha^{(L)}$ is the evolution of the periodic chain of length $L$.
+\begin{lemma}\label{lem:corr}
+\begin{enumerate}
+\item For $\abs x\ge2$, $\abs{\tr(\alpha_s(j_x)j_0)}\le\norm{j_0}_2^2\,\delta_{\abs x-2}(s)$. Hence the series for $C$ converges absolutely and locally uniformly.
+\item Let $L\ge4$ and $k=\lfloor L/2\rfloor-2$. Then $\abs{C(s)-C_L(s)}\le\norm{j_0}_2^2\bigl(2L\,\delta_k(s)+2\sum_{r\ge k}\delta_r(s)\bigr)$.
+\item $C$ is continuous, even and positive definite, and $C(0)=\norm{j_0}_2^2$.
+\item If $\kappa>2ev$ and $L=\lceil\kappa t\rceil$, then $\sup_{\abs s\le t}\abs{C(s)-C_L(s)}\le e^{-ct}$ for some $c>0$ and all large $t$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) We have $\tr(\alpha_s(j_x)j_0)=\tr(j_x\alpha_{-s}(j_0))$. With $n=\abs x-2$ the operator $\alpha^n_{-s}(j_0)$ lives on $\{-n,\dots,n+1\}$, which does not meet $\{x,x+1\}$, so $\tr(j_x\alpha^n_{-s}(j_0))=\tr(j_x)\tr(j_0)=0$. Apply Lemma~\ref{lem:LR}.
+
+(b) The ring has at least $2k+4$ sites. For $\abs x\le k+1$ the traces $\tr(j_x\alpha^k_{-s}(j_0))$ on the ring and on the line agree, so by Lemma~\ref{lem:LR} the two corresponding terms differ by at most $2\norm{j_0}_2^2\delta_k(s)$; there are $2k+3$ such $x$. Each of the other $L-2k-3$ terms on the ring, and the terms on the line with $\abs x\ge k+2$, are bounded as in (a), by $\norm{j_0}_2^2\delta_k(s)$ and $\norm{j_0}_2^2\delta_{\abs x-2}(s)$. Add.
+
+(c) The bound in (b) tends to zero as $L\to\infty$, locally uniformly in $s$. With $\J=\sum_{x\in\Z/L}j_x$ we have $C_L(s-s')=L^{-1}\tr(\J(s)\J(s'))$, so $C_L$ is real, even, continuous and positive definite, and so is its limit. The terms of $C(0)$ with $x\neq0$ vanish because the partial traces of $j$ vanish.
+
+(d) Here $k+1\ge\kappa t/2-2$ and $\delta_r(s)\le\bigl(ev\abs s/(r+1)\bigr)^{r+1}$, so for $\abs s\le t$ and $r\ge k$ the terms are bounded by $q^{r+1}$ with $q=evt/(\kappa t/2-2)\to2ev/\kappa<1$.
+\end{proof}
+
+\begin{lemma}[Mean-square displacement]\label{lem:msd}
+For the spin chain, $E(t)=tD(t)=2\int_0^t(t-s)C(s)\,ds=\sum_xx^2K_x(t)$, where $K_x(t)=\tr(\alpha_t(S^3_x)S^3_0)$.
+\end{lemma}
+\begin{proof}
+The first equality holds because $C$ is even. As in Lemma~\ref{lem:corr}(a), $\abs{K_x(t)}\le\frac14\delta_{\abs x-2}(t)$ for $\abs x\ge2$, so sums with polynomial weights and their time derivatives converge locally uniformly. By the continuity equation and translation invariance,
+\[
+ \frac d{dt}\sum_xx^2K_x(t)=\sum_x(2x+1)\tr\bigl(\alpha_t(j_x)S^3_0\bigr)=\sum_x(2x+1)\tr\bigl(\alpha_{-t}(S^3_{-x})\,j_0\bigr).
+\]
+This vanishes at $t=0$. A further derivative and the continuity equation give
+\[
+ \frac{d^2}{dt^2}\sum_xx^2K_x(t)=-\sum_x(2x+1)\tr\bigl(\alpha_{-t}(j_{-x-1}-j_{-x})j_0\bigr)=2\sum_y\tr\bigl(\alpha_{-t}(j_y)j_0\bigr)=2C(t).
+\]
+The function $2\int_0^t(t-s)C(s)\,ds$ has the same second derivative, value and first derivative at $0$.
+\end{proof}
+The same argument gives $tD(t)=\sum_xx^2\tr(\alpha_t(K_x)K_0)$ for the permutation chain, and $\sum_x\tr(\alpha_t(K_x)K_0)=1$ by conservation of the charge.
+
+\subsection{Two consequences of positive definiteness}
+\begin{lemma}\label{lem:posdef}
+Let $C$ be a continuous, even, positive definite function on $\R$, let $E(t)=2\int_0^t(t-s)C(s)\,ds=\int_0^t\!\int_0^tC(u-u')\,du\,du'$, let $\Es(T)=\max_{[0,T]}E$, and let $p=E^{1/2}$.
+\begin{enumerate}
+\item $\abs{C(s)}\le C(0)$ and $E(t)\le C(0)\,t^2$.
+\item For $s,t\ge0$: $p(s+t)\le p(s)+p(t)$ and $p(s)\le p(s+t)+p(t)$.
+\item $\int_T^{2T}E(t)\,dt\ge\frac T{32}\,\Es(T)$.
+\item For $t\ge0$ and $Z>0$: $\Es(t)\le2\Es(Z)+2(t/Z)^2E(Z)$ and $\Es(t)\le\lceil t/Z\rceil^2\Es(Z)$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+There are a Hilbert space, a strongly continuous unitary group $U_s$ and a vector $\xi$ with $C(s)=\ip\xi{U_s\xi}$. Hence $E(t)=\norm{\int_0^tU_u\xi\,du}^2$, which gives (a). Since $\int_0^{s+t}U_u\xi\,du=\int_0^sU_u\xi\,du+U_s\int_0^tU_u\xi\,du$, the triangle inequality gives (b).
+
+(c) By (b), $E(\tau)\le2E(\tau+t)+2E(t)$. Let $\tau\le T/2$ and integrate over $t\in[T,2T-\tau]$, an interval of length at least $T/2$. With $I=\int_T^{2T}E$ this gives $\frac T2E(\tau)\le4I$. Now let $\Es(T)=E(\tau_0)$ with $\tau_0\le T$. By (b), $E(\tau_0)\le4E(\tau_0/2)\le32I/T$.
+
+(d) Let $t'\le t$ and write $t'=mZ+\sigma$ with $m$ an integer and $0\le\sigma<Z$. Then $p(t')\le m\,p(Z)+p(\sigma)$ by (b), which gives the first bound. For the second, $t'/\lceil t/Z\rceil\le Z$, so $p(t')\le\lceil t/Z\rceil\,\Es(Z)^{1/2}$.
+\end{proof}
+
+\section{The truncated bilocal charge}\label{sec:charge}
+
+In Sections~\ref{sec:charge}--\ref{sec:key}, $T$ is large, $L=\lceil400T\rceil$, all operators act on the ring $\Z/L$, $H=\sum_{x\in\Z/L}\bS_x\cdot\bS_{x+1}$, and $X(s)=e^{iHs}Xe^{-iHs}$. We use the inner product per site
+\[
+ \ip XY=\frac1L\tr(X^\dagger Y),\qquad\norm X=\ip XX^{1/2},
+\]
+so that $\norm X_2=L^{1/2}\norm X$. Let $\bj_x=\bS_x\times\bS_{x+1}$; then $i[H,\bS_x]=\bj_{x-1}-\bj_x$, and $j^3_x$ is the spin current, with $\norm{j^c_x}_2^2=\frac18$ for each component $c$. Let $\J=\sum_xj^3_x$, $A_s=\int_0^s\J(u)\,du$,
+\[
+ E_L(s)=\norm{A_s}^2=2\int_0^s(s-u)C_L(u)\,du,\qquad\Es_L(T)=\max_{[0,T]}E_L .
+\]
+By Lemma~\ref{lem:corr}(d), applied with $t=2T$ and $\kappa=200$,
+\begin{equation}\label{eq:ringE}
+ \sup_{0\le s\le2T}\abs{E(s)-E_L(s)}\le e^{-cT}.
+\end{equation}
+We write $\negl$ for a quantity that is bounded by $C_pT^{-p}$ for every $p$. Global spin rotations show that the norms below do not depend on the choice of component.
+
+\subsection{Equation of motion}
+\begin{lemma}\label{lem:eom}
+Let $w:\{1,2,\dots\}\to\R$ vanish beyond $r_{\max}$, where $2r_{\max}+2<L$, and put $v(r)=w(r)-w(r+1)$,
+\[
+ \cY_w=\sum_{x\in\Z/L}\sum_{r=1}^{r_{\max}}w(r)\,(\bS_x\times\bS_{x+r})^3,\qquad\bm_x=\sum_{r\ge1}v(r)\bigl(\bS_{x+r+1}+\bS_{x-r}\bigr).
+\]
+Then $i[H,\cY_w]=\sum_x(\bj_x\times\bm_x)^3$, $\norm{\cY_w}^2=\frac18\sum_rw(r)^2$ and $\ip{\cY_w}{\J}=\frac18w(1)$.
+\end{lemma}
+\begin{proof}
+Operator order is kept in all cross products. By the product rule, $i[H,\bS_x\times\bS_y]=(\bj_{x-1}-\bj_x)\times\bS_y+\bS_x\times(\bj_{y-1}-\bj_y)$ for $x\ne y$. Put $y=x+r$, multiply by $w(r)$, sum, and shift $x$ so that the current is $\bj_x$ in the first group of terms and $\bj_{x+r}$ in the second. This gives
+\[
+ \sum_x\Bigl[\sum_{r\ge1}v(r)\bigl(\bj_x\times\bS_{x+r+1}-\bS_x\times\bj_{x+r}\bigr)+w(1)\bigl(\bS_x\times\bj_x-\bj_x\times\bS_{x+1}\bigr)\Bigr].
+\]
+For one spin $\frac12$, $S^bS^a=\frac14\delta_{ab}+\frac i2\eps_{bac}S^c$. This implies
+\[
+ \bS_x\times(\bS_x\times\bS_{x+1})=-\tfrac12\bS_{x+1}+\tfrac i2\bj_x,\qquad(\bS_x\times\bS_{x+1})\times\bS_{x+1}=-\tfrac12\bS_x+\tfrac i2\bj_x .
+\]
+So the term with $w(1)$ is $\frac{w(1)}2\sum_x(\bS_x-\bS_{x+1})=0$. For $r\ge1$ the operators $\bS_x$ and $\bj_{x+r}$ have disjoint supports, hence $-\bS_x\times\bj_{x+r}=\bj_{x+r}\times\bS_x$. Renaming $x+r$ as $x$ gives the formula.
+
+Since $2r_{\max}<L$, different pairs $(x,r)$ with $r\le r_{\max}$ give different pairs of sites, and the corresponding operators are orthogonal. Each $(\bS_x\times\bS_{x+r})^3$ has $\norm\cdot_2^2=\frac18$. This gives the norm, and $\J=\sum_x(\bS_x\times\bS_{x+1})^3$ gives the overlap.
+\end{proof}
+
+\subsection{The cut-off}
+Let $\ell\ge12$ be an integer, $b=\lfloor\ell/3\rfloor\ge\ell/4$, and $f_b(z)=\max(b-\abs z,0)$ the triangular window. Define
+\begin{equation}\label{eq:cutoff}
+ v(r)=\frac1{b^3}\sum_{j=0}^{b-1}f_b(r-\ell-b-j),\qquad w(r)=\sum_{\rho\ge r}v(\rho).
+\end{equation}
+Then $v\ge0$, $v(r)\neq0$ only if $\ell<r\le r_{\max}:=\ell+3b-2\le2\ell-2$, and $\sum_rv(r)=1$ because $\sum_zf_b(z)=b^2$. Hence $w=1$ on $[1,\ell+1]$, $0\le w\le1$ and $w=0$ beyond $r_{\max}$. Write $\cY=\cY_w$ for this choice. By Lemma~\ref{lem:eom},
+\begin{equation}\label{eq:Ynorm}
+ \norm\cY^2\le\frac{r_{\max}}8\le\frac\ell4,\qquad\ip\cY\J=\frac18 .
+\end{equation}
+The commutator $i[H,\cY]$ involves only spins at distance larger than $\ell$. For $w\equiv1$ on an open chain, $\cY_w$ is half of the charge used in~\cite{P14}.
+
+\subsection{Short times}
+For $\mu\ge0$ let $\bj^{(\mu)}_x(u)$ be $\bj_x$ evolved with the bonds $x-\mu,\dots,x+\mu$ only. It is supported on $[x-\mu,x+\mu+1]$, has trace zero, and by Lemma~\ref{lem:LR}, if $L\ge2\mu+4$,
+\begin{equation}\label{eq:trunc}
+ \norm{j^c_x(u)-j^{c(\mu)}_x(u)}_2\le\frac{\delta_\mu(u)}{\sqrt8},\qquad\delta_\mu(u)=\frac{(3\abs u)^{\mu+1}}{(\mu+1)!}\le e^{9\abs u-\mu-1}.
+\end{equation}
+The last inequality follows from $y^n/n!\le e^{ey-n}$.
+
+\begin{lemma}\label{lem:short}
+Let $\ell$ be an integer with $44\ln^2T\le\ell\le45T$, and let $\abs s\le\ell/44$. Then $\ip\cY{\J(s)}=\frac18+\negl$.
+\end{lemma}
+\begin{proof}
+We have $\frac d{ds}\ip\cY{\J(s)}=-\ip{i[H,\cY]}{\J(s)}$. Put $\mu=\lfloor\ell/2\rfloor-1$. Then $2\mu+2\le\ell$ and, for $\abs s\le\ell/44$, $\delta_\mu(s)\le e^{9\ell/44-(\ell-1)/2}\le e^{-\ell/4}\le e^{-11\ln^2T}$. So by~\eqref{eq:trunc} we may replace $\J(s)$ by $\sum_yj^{3(\mu)}_y(s)$ with an error $\negl$. By Lemma~\ref{lem:eom}, $(\bj_x\times\bm_x)^3$ is a combination of products $S^a_xS^b_{x+1}S^c_z$ with $a\ne b$ and with $z$ at distance larger than $\ell$ from $\{x,x+1\}$. The support of $j^{3(\mu)}_y(s)$ is an interval of at most $\ell$ sites, so it cannot contain both $z$ and one of $x,x+1$. Each of $S^c_z$, $S^a_x$ and $S^b_{x+1}$ has trace zero, so every term of $\tr\bigl((\bj_x\times\bm_x)^{3\dagger}j^{3(\mu)}_y(s)\bigr)$ vanishes. Hence the derivative is $\negl$, and the value at $s=0$ is $\frac18$ by~\eqref{eq:Ynorm}.
+\end{proof}
+
+\begin{corollary}\label{cor:linear}
+For large $T$ and all $s\in[\ln^2T,T]$ we have $E(s)\ge s/705$.
+\end{corollary}
+\begin{proof}
+Let $\ell=\lceil44s\rceil$. By Lemma~\ref{lem:short}, $\ip\cY{A_s}=\frac s8+\negl$. By the Cauchy--Schwarz inequality and~\eqref{eq:Ynorm}, $\bigl(\frac s8\bigr)^2(1-o(1))\le\frac\ell4E_L(s)$. Hence $E_L(s)\ge\frac{s^2}{16\ell}(1-o(1))\ge s/704.5$. Use~\eqref{eq:ringE}.
+\end{proof}
+Apart from the constant, this is the bound of~\cite{P14}, here without assuming that $D$ is bounded.
+
+\section{The current through a finite window}\label{sec:window}
+
+Let $\eta_x(s)=\int_0^s\alpha_{-u}(j^3_x)\,du$, where $\alpha_t(X)=X(t)$ on the ring, and put
+\[
+ c_s(z)=\tr\bigl(\eta_0(s)\,\eta_z(s)\bigr)\qquad(z\in\Z/L).
+\]
+It is real and even in $z$, and $\sum_zc_s(z)=E_L(s)$, because $\sum_x\eta_x(s)=\alpha_{-s}(A_s)$. For an integer $b\ge1$ let
+\[
+ W_b(x,s)=\sum_{z}f_b(z)\,\eta_{x+z}(s),\qquad q_b(s)=\norm{W_b(0,s)}_2^2,\qquad v_b(s)=\frac{q_b(s)}{b^3}.
+\]
+The norm $\norm{W_b(x,s)}_2$ does not depend on $x$, and the same value is obtained for the other spin components. Expanding the square, $q_b(s)=\sum_z\kappa_b(z)\,c_s(z)$ with $\kappa_b(z)=\sum_yf_b(y)f_b(y+z)$.
+
+\begin{lemma}\label{lem:triangle}
+The function $\kappa_b$ is nonnegative and even, vanishes for $\abs z\ge2b$, has $\sum_z\kappa_b(z)=b^4$, and for $\abs z\le b$
+\[
+ \kappa_b(z)=\alpha_b-b\,z^2+\tfrac12\bigl(\abs z^3-\abs z\bigr),\qquad\alpha_b=\tfrac13(2b^3+b)\le b^3 .
+\]
+\end{lemma}
+\begin{proof}
+Only the last formula needs an argument. Let $\Delta^2g(z)=g(z+1)-2g(z)+g(z-1)$. Then $\Delta^2f_b=\delta_{b}-2\delta_0+\delta_{-b}$, so $\Delta^2\kappa_b(z)=f_b(z-b)-2f_b(z)+f_b(z+b)$, which equals $3\abs z-2b$ for $\abs z\le b$. The right side of the formula has the same second differences for $\abs z<b$, and both sides agree at $z=0$ and are even.
+\end{proof}
+
+Apart from the constant term $\alpha_b$, the right side is affine in $b$. This allows us to compare windows of different widths.
+
+\begin{lemma}\label{lem:compare}
+Let $c:\Z\to\R$ be even, $q_a=\sum_z\kappa_a(z)c(z)$, and let $b,b',L_0$ be integers with $1\le L_0\le b'$ and $2b'\le b$. Suppose that $\abs{c(z)}\le\eps$ for $L_0\le\abs z\le2b$, that $q_a\ge0$ for $a\in\{b',2b',b\}$, and that $e\ge0$ and $n\ge2b$ satisfy $\bigl|e-\sum_{\abs z<L_0}c(z)\bigr|\le n\eps$. Then
+\[
+ q_b\le b^3e+\frac b{b'}\,q_{2b'}+4b^3n\eps .
+\]
+\end{lemma}
+\begin{proof}
+Put $e'=\sum_{\abs z<L_0}c(z)$, $M=\sum_{\abs z<L_0}z^2c(z)$, $G=\sum_{\abs z<L_0}\frac12(\abs z^3-\abs z)c(z)$. For $a\in\{b',2b',b\}$, Lemma~\ref{lem:triangle} gives $p_a:=q_a-\alpha_ae'=-aM+G+\theta_aa^4\eps$ with $\abs{\theta_a}\le1$. Let $\lambda=b/b'\ge2$. Since $-bM+G=(\lambda-1)(-2b'M+G)-(\lambda-2)(-b'M+G)$,
+\[
+ q_b\le(\lambda-1)q_{2b'}-(\lambda-2)q_{b'}+(\alpha_b-c_0)e'+\eps\bigl[b^4+(\lambda-1)(2b')^4+(\lambda-2)b'^4\bigr],
+\]
+where $c_0=(\lambda-1)\alpha_{2b'}-(\lambda-2)\alpha_{b'}$. Here $0\le c_0\le\lambda(2b')^3\le2b^3$. Drop $-(\lambda-2)q_{b'}\le0$ and use $(\lambda-1)q_{2b'}\le\lambda q_{2b'}$. Next $(\alpha_b-c_0)e'\le(\alpha_b-c_0)e+\abs{\alpha_b-c_0}\,n\eps\le b^3e+2b^3n\eps$. The last bracket is at most $b^4+17bb'^3\le4b^4\le2b^3n$.
+\end{proof}
+
+\begin{proposition}[Variance of the current through a window]\label{prop:window}
+Let $T$ be large, $0\le s\le T$, and let $b$ be an integer with $44s\le b\le L/3$. Then
+\[
+ v_b(s)\le e^{9\sqrt{\ln T}}\bigl(1+\Es_L(s)\bigr).
+\]
+\end{proposition}
+\begin{proof}
+Put $m=2\lceil e^{\sqrt{\ln T}}\rceil$, $b_0=44m\ln^2T$ and $K=m^2\bigl(\Es_L(s)+1\bigr)+b_0^3$. We show by induction on $i\ge0$: if $b\le b_0(m/2)^i$, $b\le L/3$, $t\le s$ and $44t\le b$, then $v_b(t)\le9^iK$.
+
+First let $b\le b_0$. Since $\norm{\eta_x(t)}_2\le t\norm{j_0}_2=t/\sqrt8$ and $\sum_zf_b(z)=b^2$, we have $q_b(t)\le b^4t^2/8$, so $v_b(t)\le bt^2/8\le b^3\le K$. This covers $i=0$.
+
+Now let $b>b_0$, and put $b'=\lceil b/(2m)\rceil$, $\tau=t/m$. Then $b'\ge b/(2m)>22\ln^2T$, $b'\le b/m\le b/2$, and $22\tau\le b/(2m)\le b'$. Apply Lemma~\ref{lem:compare} to $c=c_\tau$ with $\mu=\lfloor b'/2\rfloor-1$ and $L_0=2\mu+2\le b'$. Let $\eta^{(\mu)}_x$ be defined with the truncated current of~\eqref{eq:trunc}. For $L_0\le\abs z\le2b$ the supports of $\eta^{(\mu)}_0$ and $\eta^{(\mu)}_z$ are disjoint on the ring and both operators have trace zero, so $\tr(\eta^{(\mu)}_0\eta^{(\mu)}_z)=0$, and hence
+\[
+ \abs{c_\tau(z)}\le\frac{\tau^2\delta_\mu(\tau)}4=:\eps .
+\]
+With $e=E_L(\tau)$ and $n=L\ge2b$ the hypotheses of the lemma hold, and dividing by $b^3$ gives
+\[
+ v_b(\tau)\le E_L(\tau)+8\Bigl(\frac{b'}b\Bigr)^2v_{2b'}(\tau)+4L\eps .
+\]
+By~\eqref{eq:trunc}, $\delta_\mu(\tau)\le e^{9b'/22-(b'-1)/2}\le e^{1-2\ln^2T}$, so $4L\eps\le1$. Next, $\eta_x(m\tau)=\sum_{i=0}^{m-1}\alpha_{-i\tau}(\eta_x(\tau))$ gives $q_b(m\tau)\le m^2q_b(\tau)$, so $v_b(t)\le m^2v_b(\tau)$. Finally $44\tau\le2b'$, $2b'\le b\le L/3$ and $2b'\le2b/m\le b_0(m/2)^{i-1}$. By induction $v_{2b'}(\tau)\le9^{i-1}K$, and since $mb'\le b$,
+\[
+ v_b(t)\le m^2\bigl(\Es_L(s)+1\bigr)+8\cdot9^{i-1}K\le9^iK .
+\]
+
+To finish, let $i=\lceil\sqrt{\ln T}\rceil$. Then $(m/2)^i\ge T$, so $b\le L/3\le b_0(m/2)^i$, and $v_b(s)\le9^iK$. With $r=\sqrt{\ln T}$ we have $9^i\le9e^{2.2r}$, $m\le4e^r$ and $b_0\le176\,e^rr^4$, so $9^iK\le e^{9r}(1+\Es_L(s))$ for large $T$.
+\end{proof}
+
+\section{The change of the charge during one light-cone time}\label{sec:change}
+
+\begin{proposition}\label{prop:change}
+Let $T$ be large, $44\ln^2T\le\ell\le44T$, $s_0=\ell/44$, and let $\cY$ be defined by~\eqref{eq:cutoff}. Then for $0\le\tau\le s_0$
+\[
+ \norm{\cY(\tau)-\cY}^2\le\frac{23}\ell\,V,\qquad V=e^{10\sqrt{\ln T}}\bigl(1+\Es_L(s_0)\bigr).
+\]
+\end{proposition}
+\begin{proof}
+Let $b=\lfloor\ell/3\rfloor\ge\ell/4$ and $u\in[0,s_0]$. Since $44u/4\le b\le L/3$, Proposition~\ref{prop:window} applies to $v_b(u/4)$. As $v_b(u)\le16\,v_b(u/4)$, we get $v_b(u)\le V$.
+
+\emph{An integration by parts.} Let $\ba_x(u)=\int_0^u\bj_x(t)\,dt$. By Lemma~\ref{lem:eom}, $\frac d{du}\cY(u)=\sum_x(\bj_x(u)\times\bm_x(u))^3$. Hence
+\begin{equation}\label{eq:parts}
+ \cY(\tau)-\cY=F(\tau)-\int_0^\tau G(u)\,du,
+\end{equation}
+where $F(u)=\sum_x(\ba_x(u)\times\bm_x(u))^3$, $G(u)=\sum_x(\ba_x(u)\times\dot\bm_x(u))^3$ and $\dot\bm_x=i[H,\bm_x]$. Let $\bet_x(u)=\alpha_{-u}(\ba_x(u))=\int_0^u\alpha_{-t}(\bj_x)\,dt$. Since the evolution preserves norms, $\norm{F(u)}=\norm{F_0}$ and $\norm{G(u)}=\norm{G_0}$, where
+\[
+ F_0=\sum_x(\bet_x(u)\times\bm_x)^3,\qquad G_0=\sum_x(\bet_x(u)\times\dot\bm_x)^3 .
+\]
+
+\emph{Rewriting with windows.} Collecting the terms by the site of the spin,
+\[
+ F_0=\sum_y(\bP_y\times\bS_y)^3+\sum_y(\bQ_y\times\bS_y)^3,\qquad\bP_y=\sum_rv(r)\,\bet_{y-r-1},\quad\bQ_y=\sum_rv(r)\,\bet_{y+r}.
+\]
+From $\dot\bm_x=\sum_rv(r)(\bj_{x+r}-\bj_{x+r+1}+\bj_{x-r-1}-\bj_{x-r})$,
+\[
+ G_0=\sum_y\bigl((\bP_{y+1}-\bP_y)\times\bj_y\bigr)^3+\sum_y\bigl((\bQ_{y+1}-\bQ_y)\times\bj_y\bigr)^3 .
+\]
+Write $\bW(x)$ for the vector of windows $\sum_zf_b(z)\,\bet_{x+z}(u)$. By~\eqref{eq:cutoff},
+\[
+ \bP_y=\frac1{b^3}\sum_{j=0}^{b-1}\bW(y-\ell-b-j-1),\qquad\bQ_y=\frac1{b^3}\sum_{j=0}^{b-1}\bW(y+\ell+b+j),
+\]
+and the differences telescope:
+\begin{align*}
+ \bP_{y+1}-\bP_y&=b^{-3}\bigl(\bW(y-\ell-b)-\bW(y-\ell-2b)\bigr),\\
+ \bQ_{y+1}-\bQ_y&=b^{-3}\bigl(\bW(y+\ell+2b)-\bW(y+\ell+b)\bigr).
+\end{align*}
+Since every component of $\bW(x)$ has $\norm\cdot_2^2=q_b(u)=b^3v_b(u)$, the components of $\bP_y,\bQ_y$ have norm at most $(v_b(u)/b)^{1/2}$, and those of the differences at most $2(v_b(u)/b)^{1/2}/b$.
+
+\emph{Truncation and orthogonality.} Replace $\bet_x$ by the integral of the truncated current~\eqref{eq:trunc} with $\mu=\lfloor\ell/2\rfloor-1$; as $\delta_\mu(u)\le e^{-\ell/4}$, this changes $F_0$ and $G_0$ by $\negl$. After truncation, $\bP_y$ and $\bP_{y+1}-\bP_y$ are supported in $[y-3\ell,y-1]$, while $\bQ_y$ is supported in $[y+1,y+3\ell]$ and $\bQ_{y+1}-\bQ_y$ in $[y+2,y+3\ell]$. Note that $L>6\ell+3$.
+
+Let $y\ne y'$. The terms $(\bP_y\times\bS_y)^3$ and $(\bP_{y'}\times\bS_{y'})^3$ are orthogonal, because $L>6\ell$ implies that $y'\notin[y-3\ell,y]$ or $y\notin[y'-3\ell,y']$. In the first case the only operator acting at site $y'$ in the product of the two terms is $\bS_{y'}$, whose trace vanishes. The terms of the sum with $\bQ$ are treated in the same way. In the first sum of $G_0$, either $y'+1\notin[y-3\ell,y+1]$ or $y+1\notin[y'-3\ell,y'+1]$; in the first case only $\bj_{y'}$ acts at site $y'+1$, and its partial trace there vanishes. In the second sum of $G_0$ one uses the site $y'$ or $y$ instead. Finally, $\bP_y$ does not act on the sites of $\bS_y$ or $\bj_y$, so
+\[
+ \norm{(\bP_y\times\bS_y)^3}_2^2=\tfrac14\bigl(\norm{P^1_y}_2^2+\norm{P^2_y}_2^2\bigr),\qquad\norm{(\bR\times\bj_y)^3}_2^2=\tfrac18\bigl(\norm{R^1}_2^2+\norm{R^2}_2^2\bigr)
+\]
+for $\bR$ equal to $\bP_{y+1}-\bP_y$, and similarly on the right. Summing orthogonal terms and dividing by $L$,
+\[
+ \norm{F_0}\le2\Bigl(\frac{v_b(u)}b\Bigr)^{1/2}+\negl,\qquad\norm{G_0}\le\frac2b\Bigl(\frac{v_b(u)}b\Bigr)^{1/2}+\negl .
+\]
+
+\emph{Conclusion.} By~\eqref{eq:parts} and $\tau/b\le(\ell/44)/(\ell/4)=1/11$,
+\[
+ \norm{\cY(\tau)-\cY}\le\Bigl(2+\frac2{11}\Bigr)\Bigl(\frac Vb\Bigr)^{1/2}+\negl\le\frac{48}{11}\Bigl(\frac V\ell\Bigr)^{1/2}+\negl,
+\]
+and $(48/11)^2<19.1$.
+\end{proof}
+
+\section{The key inequality}\label{sec:key}
+
+Let $G_T=e^{12\sqrt{\ln T}}$, which grows more slowly than any positive power of $T$.
+\begin{theorem}\label{thm:key}
+There is $T_0$ such that for all $T\ge T_0$:
+\begin{enumerate}
+\item $E(T)\ge T/705$;
+\item if $\ell$ is an integer with $44\ln^2T\le\ell\le44T$ and
+\begin{equation}\label{eq:cond}
+ G_T\,\Es(\ell/44)\,\Es(T)\le\ell^3,
+\end{equation}
+then $E(T)\ge\dfrac{T^2}{65\,\ell}$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Part (a) is Corollary~\ref{cor:linear}. For (b) let $s_0=\ell/44$, $g=s_0^{-1}\int_0^{s_0}\cY(u)\,du$ and $\psi(s)=\ip g{\J(s)}$ for $0\le s\le T$. By invariance under time translation, $\ip{\cY(u)}{\J}=\ip\cY{\J(-u)}$, so Lemma~\ref{lem:short} gives $\psi(0)=\frac18+\negl$. Since $\J(s)-\J=i[H,A_s]$,
+\[
+ \psi(s)-\psi(0)=-\ip{i[H,g]}{A_s}=-\frac1{s_0}\ip{\cY(s_0)-\cY}{A_s}.
+\]
+By the Cauchy--Schwarz inequality and Proposition~\ref{prop:change},
+\[
+ \abs{\psi(s)-\psi(0)}\le\frac{44}\ell\Bigl(\frac{23V}\ell\Bigr)^{1/2}E_L(s)^{1/2}\le44\Bigl(\frac{23\,V\,\Es_L(T)}{\ell^3}\Bigr)^{1/2}.
+\]
+Here $s_0\ge\ln^2T$, so $\Es_L(s_0)\ge1$ by Corollary~\ref{cor:linear} and~\eqref{eq:ringE}, and therefore $V\le2e^{10\sqrt{\ln T}}\Es_L(s_0)$. By~\eqref{eq:cond} and~\eqref{eq:ringE}, $G_T\Es_L(s_0)\Es_L(T)\le2\ell^3$. So the right side is at most $44\sqrt{92}\,e^{-\sqrt{\ln T}}\to0$. Hence $\psi\ge\frac1{16}$ on $[0,T]$ and $\ip g{A_T}=\int_0^T\psi\ge T/16$. Since $\norm g\le\norm\cY\le\sqrt\ell/2$, the Cauchy--Schwarz inequality gives $E_L(T)=\norm{A_T}^2\ge T^2/(64\ell)$. Finally use~\eqref{eq:ringE}.
+\end{proof}
+
+\section{Consequences of the key inequality}\label{sec:cons}
+
+The proofs of Theorems~\ref{thm:power}--\ref{thm:larger} use only the positive definiteness of $C$ and the two statements of Theorem~\ref{thm:key}. We formulate this so that it also applies to $\mathrm{SU}(N)$.
+
+Let $C$ be continuous, even and positive definite, with $E,D,\Es,\Ds$ defined from $C$ as above. We say that $C$ satisfies \emph{condition} $(\mathrm K)$ with constants $a\ge2$, $K\ge1$, $T_1\ge1$ if for all $T\ge T_1$: $E(T)\ge T/K$; and if $\ell$ is an integer with $a\ln^2T\le\ell\le aT$ and $G_T\Es(\ell/a)\Es(T)\le\ell^3$, then $E(T)\ge T^2/(K\ell)$. By Theorem~\ref{thm:key}, the spin chain satisfies $(\mathrm K)$ with $a=44$, $K=705$.
+
+\begin{proposition}\label{prop:abstract}
+Under condition $(\mathrm K)$ the conclusions of Theorems~\ref{thm:power}, \ref{thm:bad} and~\ref{thm:larger} hold. The thresholds can be taken to be $\max(T_0,T_1)$ in Theorem~\ref{thm:power}, Theorem~\ref{thm:bad}(b),(c) and Theorem~\ref{thm:larger}, and $\max(T_0,T_1^{4/3})$ in Theorem~\ref{thm:bad}(a), where $T_0$ depends only on $a$, $K$, $C(0)$ and the parameters in the statements.
+\end{proposition}
+The proof is given in the rest of this section. All large times below are at least $T_1$.
+
+\subsection{Proof of Theorem~\ref{thm:power}}
+\emph{The first product.} We have $\Ds(T)\ge1/K$. For large $T$ the integer $\ell=\lceil G_T\Ds(T)\sqrt T\rceil$ is at least $a\ln^2T$. If $\ell\le aT$, then $\Es(\ell/a)\le\ell\,\Ds(T)$ and $\Es(T)\le T\,\Ds(T)$, and hence
+\[
+ G_T\,\Es(\ell/a)\,\Es(T)\le G_T\Ds(T)^2\,T\,\ell\le\ell^3 .
+\] Hence $E(T)\ge T^2/(K\ell)$. If $\ell>aT$, then $E(T)\ge T/K\ge T^2/(K\ell)$. In both cases $D(T)\ge T/(K\ell)$, and therefore
+\[
+ D(T)\,\Ds(T)\ge\sqrt T/(2KG_T).
+\]
+
+\emph{The second product.} Let $\ell=\lceil(G_T\Es(T)^2)^{1/3}\rceil$; as $\Es(T)\ge T/K$, $\ell\ge a\ln^2T$ for large $T$. If $\ell\le aT$, then $\Es(\ell/a)\le\Es(T)$, so the condition in $(\mathrm K)$ holds. As before, in all cases $E(T)\ge T^2/(K\ell)\ge T^2/\bigl(2KG_T^{1/3}\Es(T)^{2/3}\bigr)$.
+
+\emph{Maxima.} The bound for $\Ds$ follows from $\Ds(T)^2\ge D(T)\Ds(T)$. The bound for $\Es$ follows from $\Es(T)^{5/3}\ge E(T)\Es(T)^{2/3}$.
+
+\emph{Averages.} For $t\in[T,2T]$ we have $D(t)\ge E(t)/(2T)$, so by Lemma~\ref{lem:posdef}(c)
+\[
+ \frac1T\int_T^{2T}D(t)\,dt\ge\frac{\Es(T)}{64\,T},
+\]
+and $\int_0^\infty e^{-t/T}E(t)\,dt\ge e^{-2}\int_T^{2T}E\ge e^{-2}\frac T{32}\Es(T)$. Use~\eqref{eq:maxima}. The last statement of the theorem follows from the first bound in~\eqref{eq:avgbounds}. All powers $\delta$ are adjusted to absorb $G_T$ and constants.\qed
+
+\subsection{Proof of Theorem~\ref{thm:bad}}
+(a) The set $\Bad=\Bad_\eps\cap[0,T]$ is open in $(0,T]$. Let $T'=\sup\Bad$. If $T'\le T^{3/4}$ there is nothing to prove, so let $T'>T^{3/4}$. By continuity $E(T')\le T'^{1+\eps}=:R_1^2$. By the second bound in~\eqref{eq:products} at $T'$, with a small $\delta'>0$,
+\[
+ \Es(T')\ge T'^{\frac32(1-\eps-\delta')}=:R_2^2 .
+\]
+For $t\in\Bad$ we have $p(t)=E(t)^{1/2}\le t^{(1+\eps)/2}\le R_1$, and $R_2/R_1=T'^{\frac14-\frac54\eps-\frac34\delta'}\to\infty$. Since $p$ is continuous with $p(0)=0$ and maximum at least $R_2$ on $[0,T']$, for every integer $1\le m\le m_1=\lfloor R_2/(3R_1)\rfloor$ there is $t_m\in[0,T']$ with $p(t_m)=3mR_1$. The sets $t_m+\Bad$ are pairwise disjoint: if $t_m+\tau=t_n+\tau'$ with $\tau,\tau'\in\Bad$ and $m>n$, then Lemma~\ref{lem:posdef}(b) gives
+\[
+ 3R_1\le p(t_m)-p(t_n)\le p(\abs{t_m-t_n})=p(\abs{\tau'-\tau})\le p(\tau)+p(\tau')\le2R_1 .
+\]
+All these sets lie in $[0,2T']$, so $m_1\abs\Bad\le2T'$, and
+\[
+ \abs\Bad\le12\,T'\frac{R_1}{R_2}=12\,T'^{\frac34+\frac54\eps+\frac34\delta'}\le T^{\frac34+\frac54\eps+\delta}.
+\]
+The statement about intervals follows by applying this to $2T$. If $D(T)<T^\eps$, the bounds for $\Ds(T)$ and $\Es(T)$ follow from~\eqref{eq:products}.
+
+(b) Let $t>S$ also lie in $\Bad_\eps$. By part (a), $\Es(t)\ge t^{\frac32(1-\eps)-\delta}$, and by Lemma~\ref{lem:posdef}(d) with $Z=S$, $\Es(t)\le2\Es(S)+2t^2S^{\eps-1}$. So either $t^{\frac32(1-\eps)-\delta}\le4\Es(S)$, or $t^{\frac32(1-\eps)-\delta}\le4t^2S^{\eps-1}$. In the second case $t^{\frac12+\frac32\eps+\delta}\ge S^{1-\eps}/4$, and
+\[
+ \frac{1-\eps}{\frac12+\frac32\eps+\delta}=\frac{2(1-\eps)}{1+3\eps+2\delta}\ge2(1-\eps)(1-3\eps-2\delta)\ge2-8\eps-4\delta,
+\]
+so $t>S^{2-8\eps-5\delta}$. This proves the second assertion. For the first, note that $\Es(S)\le C(0)S^2$, so in the first case $t^{\frac32(1-\eps)-\delta}\le4C(0)S^2$. Since
+\[
+ \frac2{\frac32(1-\eps)-\delta}=\frac43\cdot\frac1{1-\eps-\frac23\delta}\le\frac43\Bigl(1+\frac54\bigl(\eps+\tfrac23\delta\bigr)\Bigr)<\frac43+2\eps+2\delta,
+\]
+the first case is impossible for $t\ge S^{\frac43+2\eps+2\delta}$ and large $S$.
+
+(c) If $[X,X^{3/2}]$ does not meet $\Bad_\eps$, take $Y=X$. Otherwise take $S\in\Bad_\eps\cap[X,X^{3/2}]$ and $Y=S^{\frac43+2\eps+2\delta}\le X^{2+3\eps+3\delta}$. By (b), $D(t)\ge t^\eps$ on $[Y,S^{2-8\eps-5\delta}]$, and
+\[
+ \frac{2-8\eps-5\delta}{\frac43+2\eps+2\delta}\ge\frac32\Bigl(1-4\eps-\frac52\delta\Bigr)\Bigl(1-\frac32\eps-\frac32\delta\Bigr)\ge\frac32-9\eps-6\delta .\qed
+\]
+
+\subsection{Proof of Theorem~\ref{thm:larger}}
+Suppose that $D(t)<t^b$ for all $t\in[X,X^\theta]$, and let $T=X^\theta$. For $u\le T$, Lemma~\ref{lem:posdef}(a) gives $\Es(u)\le\max(C(0)X^2,u^{1+b})$. Since $\frac2\theta<2-4b\le1+b$, it follows that $\Es(T)\le c_1T^{1+b}$ with $c_1=\max(C(0),1)$. Choose $\lambda$ with
+\[
+ \max\Bigl(\frac{1+b+2/\theta}3,\,\frac{1+b}{2-b}\Bigr)<\lambda<1-b .
+\]
+This is possible: $\frac{1+b+2/\theta}3<1-b$ is equivalent to $\theta>\frac1{1-2b}$, and $\frac{1+b}{2-b}<1-b$ is equivalent to $b^2-4b+1>0$, that is, $b<2-\sqrt3$. Let $\ell=\lceil T^\lambda\rceil$. Then $a\ln^2T\le\ell\le aT$ and $\ell/a\le T^\lambda$ for large $T$, and
+\[
+ G_T\,\Es(\ell/a)\,\Es(T)\le c_1^2\,G_T\,T^{\max(2/\theta,\,\lambda(1+b))+1+b}\le T^{3\lambda}\le\ell^3,
+\]
+since both $\frac2\theta+1+b$ and $\lambda(1+b)+1+b$ are smaller than $3\lambda$. By $(\mathrm K)$, $E(T)\ge T^2/(K\ell)\ge T^{2-\lambda}/(2K)>T^{1+b}$, which contradicts $D(T)<T^b$. So some $t\in[X,X^\theta]$ has $D(t)\ge t^b$. By Lemma~\ref{lem:posdef}(c),
+\[
+ \frac1t\int_t^{2t}D\ge\frac1{2t^2}\int_t^{2t}E\ge\frac{\Es(t)}{64t}\ge\frac{D(t)}{64}.\qed
+\]
+This completes the proof of Proposition~\ref{prop:abstract}, and with Theorem~\ref{thm:key} also of Theorems~\ref{thm:power}, \ref{thm:bad} and~\ref{thm:larger}.
+
+\section{\texorpdfstring{$\mathrm{SU}(N)$}{SU(N)} chains}\label{sec:sun}
+
+We now prove condition $(\mathrm K)$ for the permutation chain. The proof follows Sections~\ref{sec:charge}--\ref{sec:key}; we give in full the steps that change. All constants and thresholds are independent of $N$. The ring length is $L=\lceil600T\rceil$.
+
+\subsection{Algebra}
+Let $K^a$, $1\le a\le N^2-1$, be Hermitian traceless matrices with $\tr(K^aK^b)=\delta_{ab}$, such that $K^1=K$ is the charge under consideration. Put
+\[
+ \varphi^{abc}=\frac{-i}{\sqrt2\,N}\tr\bigl([K^a,K^b]K^c\bigr).
+\]
+These numbers are real and totally antisymmetric, and $[K^a,K^b]=i\sqrt2\,N\sum_c\varphi^{abc}K^c$. For families $\mathbf A=(A^a)$, $\mathbf B=(B^a)$ of operators write $(\mathbf A*\mathbf B)^a=\sum_{b,c}\varphi^{abc}A^bB^c$, keeping the order. If all $A^b$ commute with all $B^c$, then $\mathbf A*\mathbf B=-\mathbf B*\mathbf A$. Let $\bK_x=(K^a_x)$ and let $\bj_x=(j^a_x)$ be the corresponding currents.
+
+\begin{lemma}\label{lem:sualg}
+Let $x\ne y$ and $P=P_{xy}$. Then
+\begin{enumerate}
+\item $-i[P,\bK_x]=i[P,\bK_y]=-iP(\bK_x-\bK_y)=\sqrt2\,\bK_x*\bK_y$;
+\item $i[P,\bK_x*\bK_y]=\sqrt2\,(\bK_x-\bK_y)$;
+\item $\sum_{b,c}\varphi^{abc}\varphi^{a'bc}=\delta_{aa'}$.
+\end{enumerate}
+Hence $\bj_x=\sqrt2\,\bK_x*\bK_{x+1}$, the partial traces of $j^a_x$ vanish, $\tr(j^a_xj^{a'}_x)=2\delta_{aa'}$, $\norm{K^a}_{\mathrm{op}}\le\sqrt N$ and $\norm{j^a_x}_{\mathrm{op}}\le2\sqrt N$.
+\end{lemma}
+\begin{proof}
+The matrices $\id,K^a$ form an orthonormal basis of $M_N(\C)$ for $\tr(A^\dagger B)$, and $\tr P=1/N$, $\tr(PK^a_x)=0$, $\tr(PK^a_xK^b_y)=\delta_{ab}/N$. Hence $P=\frac1N\bigl(\id+\sum_bK^b_xK^b_y\bigr)$. Therefore $-i[P,K^a_x]=-\frac iN\sum_b[K^b,K^a]_xK^b_y=\sqrt2\sum_{b,c}\varphi^{bac}K^c_xK^b_y$, which is $\sqrt2\,(\bK_x*\bK_y)^a$. Since $PK_xP=K_y$, we have $[P,K_x]=P(K_x-K_y)$ and $[P,K_y]=-[P,K_x]$. This is (a). Using (a) and $P^2=1$,
+\[
+ i[P,\sqrt2\,\bK_x*\bK_y]=\bigl[P,P(\bK_x-\bK_y)\bigr]=(\bK_x-\bK_y)-P(\bK_x-\bK_y)P=2(\bK_x-\bK_y),
+\]
+which is (b). Since $P$ is unitary, (a) gives $2\tr\bigl((\bK_x*\bK_y)^{a\dagger}(\bK_x*\bK_y)^{a'}\bigr)=\tr\bigl((K^a_x-K^a_y)(K^{a'}_x-K^{a'}_y)\bigr)=2\delta_{aa'}$, and the left side equals $2\sum_{b,c}\varphi^{abc}\varphi^{a'bc}$. The remaining statements follow, using $\Tr(K^a)^2=N$.
+\end{proof}
+
+For $U\in\mathrm{SU}(N)$ let $\mathcal U=\bigotimes_xU$ and $UK^bU^\dagger=\sum_cO_{cb}(U)K^c$; the matrix $O(U)$ is real orthogonal. A family $\mathbf A=(A^a)$ is \emph{covariant} if $\mathcal UA^b\mathcal U^\dagger=\sum_cO_{cb}(U)A^c$. The families $\bK_x$ are covariant, $\mathbf A*\mathbf B$ is covariant if $\mathbf A$ and $\mathbf B$ are, and covariance is preserved by evolutions generated by sums of permutations, by time integrals and by real linear combinations.
+
+\begin{lemma}\label{lem:schur}
+\textup{(i)} If $\mathbf A,\mathbf B$ are covariant, then $\tr(A^{a\dagger}B^b)=g\,\delta_{ab}$ with $g$ independent of $a$. In particular all components of a covariant family have the same norm $\norm{\mathbf A}_2$. \textup{(ii)} If moreover $\mathbf A$ and $\mathbf B$ are supported on disjoint sets, then every component of $\mathbf A*\mathbf B$ has norm $\norm{\mathbf A}_2\norm{\mathbf B}_2$. \textup{(iii)} $C(s)$ does not depend on the charge $K$.
+\end{lemma}
+\begin{proof}
+(i) The matrix $G_{ab}=\tr(A^{a\dagger}B^b)$ satisfies $O(U)^{\mathsf T}GO(U)=G$. The adjoint representation of $\mathrm{SU}(N)$ on $\C^{N^2-1}$ is irreducible, so $G$ is a multiple of the identity by Schur's lemma. (ii) On disjoint supports the trace factorises, so $\norm{(\mathbf A*\mathbf B)^a}_2^2=\norm{\mathbf A}_2^2\norm{\mathbf B}_2^2\sum_{b,c}(\varphi^{abc})^2$, and Lemma~\ref{lem:sualg}(c) applies. (iii) A normalised charge is $\sum_an_aK^a$ with $n$ a real unit vector. Apply (i) to the covariant families $\alpha_s(\bj_x)$ and $\bj_0$.
+\end{proof}
+So we may use the component $a=1$. By Lemma~\ref{lem:corr}, $C$ is continuous, even and positive definite, $C(0)=2$, and, with $E_L(s)=2\int_0^s(s-u)C_L(u)\,du$, $\sup_{0\le s\le2T}\abs{E(s)-E_L(s)}\le e^{-cT}$ (take $t=2T$, $\kappa=300>8e$).
+
+\subsection{The bilocal charge}
+We use the same cut-off~\eqref{eq:cutoff} and define on the ring
+\[
+ \cY=\sum_x\sum_{r\ge1}w(r)\,(\bK_x*\bK_{x+r})^1,\qquad\bm_x=\sum_{r\ge1}v(r)\bigl(\bK_{x+r+1}+\bK_{x-r}\bigr),
+\]
+and $\J=\sum_xj^1_x$, $A_s=\int_0^s\J$, with $\ip XY=L^{-1}\tr(X^\dagger Y)$ as before.
+
+\begin{lemma}\label{lem:sueom}
+$i[H,\cY]=\sum_x(\bj_x*\bm_x)^1$, $\norm\cY^2=\sum_rw(r)^2\le2\ell$ and $\ip\cY\J=\sqrt2$.
+\end{lemma}
+\begin{proof}
+By the product rule, $i[H,\bK_x*\bK_{x+r}]=(\bj_{x-1}-\bj_x)*\bK_{x+r}+\bK_x*(\bj_{x+r-1}-\bj_{x+r})$ for all $r\ge1$. The rearrangement in the proof of Lemma~\ref{lem:eom} leaves the terms with $v(r)$ and the term $w(1)\sum_x(\bK_x*\bj_x-\bj_x*\bK_{x+1})$. With $P=P_{x,x+1}$, the product rule gives $i[P,\bK_x*\bK_{x+1}]=-\bj_x*\bK_{x+1}+\bK_x*\bj_x$, because $i[P,\bK_{x+1}]=-i[P,\bK_x]=\bj_x$. By Lemma~\ref{lem:sualg}(b) the extra term is therefore $w(1)\sqrt2\sum_x(\bK_x-\bK_{x+1})=0$. The remaining terms combine as before. Operators $(\bK_x*\bK_y)^1$ for different pairs of sites are orthogonal and have $\norm\cdot_2=1$ by Lemma~\ref{lem:schur}(ii); and $\J=\sqrt2\sum_x(\bK_x*\bK_{x+1})^1$.
+\end{proof}
+
+Truncated currents $\bj^{(\mu)}_x(u)$ are defined as before. Now $\norm{j^a_x}_2=\sqrt2$ and, by Lemma~\ref{lem:LR}, $\norm{j^a_x(u)-j^{a(\mu)}_x(u)}_2\le\sqrt2\,\delta_\mu(u)$ with $\delta_\mu(u)=(4\abs u)^{\mu+1}/(\mu+1)!\le e^{12\abs u-\mu-1}$.
+
+\begin{lemma}\label{lem:sushort}
+If $60\ln^2T\le\ell\le61T$ and $\abs s\le\ell/60$, then $\ip\cY{\J(s)}=\sqrt2+\negl$. Consequently $E(s)\ge s/61$ for $s\in[\ln^2T,T]$ and large $T$.
+\end{lemma}
+\begin{proof}
+Argue as in Lemma~\ref{lem:short} with $\mu=\lfloor\ell/2\rfloor-1$, for which $\delta_\mu(s)\le e^{-\ell/4}$. To bound the error independently of $N$, use $\norm{[H,\cY]}_2\le2\norm H_{\mathrm{op}}\norm\cY_2\le2L\norm\cY_2$. For the second statement let $\ell=\lceil60s\rceil$. Then $\sqrt2\,s+\negl=\ip\cY{A_s}\le\norm\cY\,E_L(s)^{1/2}$, so $E_L(s)\ge(1-o(1))\,s^2/\ell\ge s/60.5$.
+\end{proof}
+
+\subsection{Windows and the change of the charge}
+Let $\eta_x(s)=\int_0^s\alpha_{-u}(j^1_x)\,du$ and define $c_s,q_b,v_b$ as in Section~\ref{sec:window}. By Lemma~\ref{lem:schur}(i) the window norms are the same for all components.
+
+\begin{lemma}\label{lem:suwindow}
+For large $T$, $0\le s\le T$ and integers $b$ with $60s\le b\le L/3$: $v_b(s)\le e^{9\sqrt{\ln T}}\bigl(1+\Es_L(s)\bigr)$.
+\end{lemma}
+\begin{proof}
+Lemmas~\ref{lem:triangle} and~\ref{lem:compare} are statements about kernels. Follow the proof of Proposition~\ref{prop:window} with $44$ replaced by $60$ and $b_0=60m\ln^2T$. The trivial bound is $v_b(t)\le2bt^2\le b^3$. In the induction step $30\tau\le b'$, the kernel bound is $\abs{c_\tau(z)}\le4\tau^2\delta_\mu(\tau)=:\eps$, and $\delta_\mu(\tau)\le e^{12b'/30-(b'-1)/2}\le e^{1-3\ln^2T}$, so $4L\eps\le1$.
+\end{proof}
+
+\begin{lemma}\label{lem:suchange}
+Let $T$ be large, $N\le T^2$, $60\ln^2T\le\ell\le60T$ and $s_0=\ell/60$. Then for $0\le\tau\le s_0$
+\[
+ \norm{\cY(\tau)-\cY}^2\le\frac{23}\ell V,\qquad V=e^{10\sqrt{\ln T}}\bigl(1+\Es_L(s_0)\bigr).
+\]
+\end{lemma}
+\begin{proof}
+With $b=\lfloor\ell/3\rfloor$ and $u\le s_0$ we have $60u/4\le b$, so $v_b(u)\le16v_b(u/4)\le V$. The identity~\eqref{eq:parts} and the rewriting with windows hold with $\times$ replaced by $*$, $\bS$ by $\bK$ and the third component by the first. Truncating $\bet_x$ changes each product by at most $\negl$: the other factor has operator norm at most $2\sqrt N$, there are at most $N^4$ pairs of indices $(b,c)$ with $\abs{\varphi^{abc}}\le1$, and $N\le T^2$. This is the only place where $N$ is restricted. The orthogonality statements are as before, since $K^a$ and the partial traces of $j^a_y$ have trace zero. By Lemma~\ref{lem:schur}(ii), $\norm{(\bP_y*\bK_y)^1}_2=\norm{\bP_y}_2\le(v_b/b)^{1/2}+\negl$ and $\norm{(\bR*\bj_y)^1}_2=\sqrt2\,\norm{\bR}_2\le2\sqrt2\,(v_b/b)^{1/2}/b+\negl$ for $\bR=\bP_{y+1}-\bP_y$, and likewise on the right. Hence
+\[
+ \norm{F_0}\le2\Bigl(\frac{v_b(u)}b\Bigr)^{1/2}+\negl,\qquad\norm{G_0}\le\frac{4\sqrt2}b\Bigl(\frac{v_b(u)}b\Bigr)^{1/2}+\negl .
+\]
+Since $\tau/b\le1/15$ and $b\ge\ell/4$, we get $\norm{\cY(\tau)-\cY}\le\bigl(2+\frac{4\sqrt2}{15}\bigr)\cdot2\,(V/\ell)^{1/2}+\negl\le4.76\,(V/\ell)^{1/2}$.
+\end{proof}
+
+\begin{theorem}\label{thm:sukey}
+There is $T_0$, independent of $N$, such that for $T\ge T_0$: $E(T)\ge T/61$; and if $T\ge\sqrt N$, $\ell$ is an integer with $60\ln^2T\le\ell\le60T$ and $G_T\Es(\ell/60)\Es(T)\le\ell^3$, then $E(T)\ge T^2/(3\ell)$.
+\end{theorem}
+\begin{proof}
+The first statement is Lemma~\ref{lem:sushort}. For the second define $g$ and $\psi$ as in the proof of Theorem~\ref{thm:key}, with $s_0=\ell/60$. Then $\psi(0)=\sqrt2+\negl$ and, by Lemma~\ref{lem:suchange},
+\[
+ \abs{\psi(s)-\psi(0)}\le\frac{60}\ell\Bigl(\frac{23V}\ell\Bigr)^{1/2}E_L(s)^{1/2}\to0
+\]
+uniformly on $[0,T]$, exactly as before. So $\psi\ge1$ and $\ip g{A_T}\ge T$. Now $\norm g^2\le\norm\cY^2\le2\ell$, so $E_L(T)\ge T^2/(2\ell)$ and $E(T)\ge T^2/(3\ell)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:sun}]
+By Theorem~\ref{thm:sukey}, condition $(\mathrm K)$ holds with $a=60$, $K=61$ and $T_1=\max(T_0,\sqrt N)$, and $C(0)=2$. Apply Proposition~\ref{prop:abstract}, noting that $T_1^{4/3}\le\max(T_0^{4/3},N)$.
+\end{proof}
+
+\section{Transfer matrices and conserved charges}\label{sec:transfer}
+
+The rest of the paper up to Section~\ref{sec:log} proves Theorem~\ref{thm:log}. The transfer matrices below are those of the algebraic Bethe ansatz~\cite{F96}, and the charges are those of~\cite{IMP15,IMPZ16}; we give the proofs of the facts we use. No Bethe ansatz equations or string hypothesis enter.
+
+\subsection{Notation}
+For an integer $a\ge2$ let $V_a=\C^a$ carry the spin $(a-1)/2$ representation, with spin operators $\bsS=(\sS^1,\sS^2,\sS^3)$; on a second auxiliary space $V_b$ we write $\bsS'$. Put $s_a=(a^2-1)/4$, so that $\bsS\cdot\bsS=s_a$. Repeated vector indices are summed over $\{1,2,3\}$. On a space of operators $\norm\cdot_2$ is the normalised Hilbert--Schmidt norm, $\tr$ the normalised trace and $\Tr$ the ordinary trace. $\tau_0$ is the normalised partial trace over the $\C^2$ of one physical site; it does not increase $\norm\cdot_2$ or the operator norm. $L$ is now the length of the ring, $H=\sum_{x\in\Z/L}\bS_x\cdot\bS_{x+1}$ and $M=\sum_xS^3_x$.
+
+\subsection{The Lax operator}
+On $\C^2\otimes V_a$ put $D_a(\lambda)=\lambda^2+a^2/4$ and
+\begin{equation}\label{eq:Lax}
+ \Lx=\Lx_a(\lambda)=\frac{\lambda+\frac i2+i\,\bs\cdot\bsS}{\sqrt{D_a(\lambda)}},\qquad\widehat\Lx=\widehat\Lx_a(\lambda)=\frac{\bs\cdot\bsS}{D_a(\lambda)}\,\Lx .
+\end{equation}
+Since $(\bs\cdot\bsS)^2=s_a-\bs\cdot\bsS$, the Hermitian operator $\frac12+\bs\cdot\bsS$ has eigenvalues $\pm a/2$. Hence for real $\lambda$ the operator $\Lx$ is unitary, commutes with $\bs\cdot\bsS$, and
+\begin{equation}\label{eq:Laxhat}
+ \Lx^\dagger\widehat\Lx=\widehat\Lx^\dagger\Lx=\frac{\bs\cdot\bsS}{D_a(\lambda)},\qquad\widehat\Lx=i\partial_\lambda\Lx-\frac{\Lx}{2D_a(\lambda)} .
+\end{equation}
+\emph{From now on} $\lambda_a=a/2$ and $D_a=D_a(\lambda_a)=a^2/2$. Then $\norm{\widehat\Lx}_{\mathrm{op}}\le(a+1)/a^2\le\frac34$.
+
+\subsection{The exchange relation}
+On $V_a\otimes V_b$ let $P_l$ be the projection onto total spin $l$, where $l=\frac{\abs{a-b}}2,\dots,\frac{a+b}2-1$, and let $\mathsf C=\bsS\cdot\bsS'$. On $P_l$ it equals $\mathsf C_l=\frac12\bigl(l(l+1)-s_a-s_b\bigr)$, and $\mathsf C_l-\mathsf C_{l-1}=l$. Let $\bX=\bsS\times\bsS'$. Then $[\mathsf C,\sS^c]=i\mathsf X^c$, hence $P_l\mathsf X^cP_l=0$ and
+\begin{equation}\label{eq:X}
+ P_l\mathsf X^cP_{l-1}=-il\,P_l\sS^cP_{l-1},\qquad P_{l-1}\mathsf X^cP_l=il\,P_{l-1}\sS^cP_l .
+\end{equation}
+Also $P_l\sS^cP_{l'}=0$ for $\abs{l-l'}\ge2$.
+
+\begin{lemma}\label{lem:RLL}
+Let $u,v\in\C$ with $u-v\ne\pm il$ for the occurring $l$, and let $\Rm=\sum_l\rho_lP_l$ with $\rho_l/\rho_{l-1}=(u-v+il)/(u-v-il)$. Then
+\[
+ (v+i\bs\cdot\bsS')(u+i\bs\cdot\bsS)\,\Rm=\Rm\,(u+i\bs\cdot\bsS)(v+i\bs\cdot\bsS').
+\]
+If $u-v$ is real, one may take all $\abs{\rho_l}=1$, so that $\Rm$ is unitary.
+\end{lemma}
+\begin{proof}
+We have $(\bs\cdot\bsS)(\bs\cdot\bsS')=\mathsf C+i\bs\cdot\bX$ and $(\bs\cdot\bsS')(\bs\cdot\bsS)=\mathsf C-i\bs\cdot\bX$, while $[\mathsf C,\Rm]=0$ and $[\sS'^c,\Rm]=-[\sS^c,\Rm]$. So the parts of the two sides without $\bs$ agree, and the coefficients of $i\sigma^c$ agree if and only if $(v-u)[\sS^c,\Rm]+\{\mathsf X^c,\Rm\}=0$. The $(l,l)$ block of the left side vanishes. By~\eqref{eq:X} the $(l,l-1)$ and $(l-1,l)$ blocks vanish if and only if $\rho_l(u-v-il)=\rho_{l-1}(u-v+il)$.
+\end{proof}
+
+\subsection{Transfer matrices and charges}
+On the ring let $\TT_a(u)=\Tr_{V_a}\bigl[(u+i\bs_1\cdot\bsS)(u+i\bs_2\cdot\bsS)\cdots(u+i\bs_L\cdot\bsS)\bigr]$. Operators on different sites commute, so $\TT_a(u)$ is invariant under translations.
+\begin{lemma}\label{lem:T}
+For all $a,b\ge2$ and $u,v\in\C$: \textup{(i)} $\TT_a(u)^\dagger=\TT_a(\bar u)$; \textup{(ii)} $\TT_a(u)$ commutes with the total spin; \textup{(iii)} $[\TT_a(u),\TT_b(v)]=0$; \textup{(iv)} $[\TT_a(u),H]=0$.
+\end{lemma}
+\begin{proof}
+(i) Expanding in matrix elements, $\TT_a(u)^\dagger=\Tr\prod_x(\bar u-i\bs_x\cdot\overline{\bsS})$, where the bar on $\bsS$ means entrywise conjugation. There is a unitary $Y$ on $V_a$ with $-\overline{\bsS}=Y\bsS Y^{-1}$. (ii) The factors commute with simultaneous rotations of $\bs_x$ and $\bsS$, and the auxiliary rotation cancels by cyclicity of $\Tr_{V_a}$. (iii) $\TT_b(v)\TT_a(u)=\Tr_{V_a\otimes V_b}\prod_x\bigl[(v+i\bs_x\cdot\bsS')(u+i\bs_x\cdot\bsS)\bigr]$. By Lemma~\ref{lem:RLL} each bracket equals $\Rm(\dots)(\dots)\Rm^{-1}$ with the two factors exchanged, and the $\Rm$'s cancel. This holds for generic $u,v$, hence for all since both sides are polynomials.
+
+(iv) Let $a=2$, $\bsS=\bs_0/2$ and let $P_{0x}=\frac12(1+\bs_0\cdot\bs_x)$ be the transposition. Then $\frac i2+\frac i2\bs_x\cdot\bs_0=iP_{0x}$, so $\TT_2(\frac i2)=i^L\mathsf T$, where $\mathsf T=\Tr_0(P_{01}\cdots P_{0L})$ is a cyclic shift of the sites, and $\TT_2'(\frac i2)=i^{L-1}\sum_x\Tr_0\prod_{y\ne x}P_{0y}$. The identity $P_{0,x+1}=P_{0x}P_{0,x+1}P_{x,x+1}$ and cyclic invariance give $\Tr_0\prod_{y\ne x}P_{0y}=\mathsf T P_{x,x+1}$. Hence $\TT_2'(\frac i2)=i^{L-1}\mathsf T\sum_xP_{x,x+1}=i^{L-1}\mathsf T\bigl(2H+\frac L2\bigr)$. By (iii), $\TT_a(u)$ commutes with $\mathsf T$ and with $\mathsf T(2H+\frac L2)$, hence with $H$.
+\end{proof}
+
+For real $\lambda$ let $\Lx_x$ act on site $x$ and the auxiliary space, and put
+\[
+ T_a(\lambda)=\Tr_{V_a}(\Lx_1\cdots\Lx_L),\qquad\widehat T_a(\lambda)=\sum_{y=1}^L\Tr_{V_a}(\Lx_1\cdots\widehat\Lx_y\cdots\Lx_L),\qquad X_a(\lambda)=T_a(\lambda)^\dagger\,\widehat T_a(\lambda).
+\]
+By~\eqref{eq:Lax} and~\eqref{eq:Laxhat}, $T_a(\lambda)=D_a(\lambda)^{-L/2}\TT_a(\lambda+\frac i2)$ and $\widehat T_a=i\partial_\lambda T_a-\frac{L}{2D_a(\lambda)}T_a$. Lemma~\ref{lem:T} gives:
+\begin{corollary}\label{cor:comm}
+The operators $T_a(\lambda)$, $\widehat T_a(\lambda)$, their adjoints and $X_a(\lambda)$, for all $a$ and $\lambda$, commute with each other, with $H$ and with the total spin, and are translation invariant.
+\end{corollary}
+We write $X_a=X_a(\lambda_a)$, $T_a=T_a(\lambda_a)$.
+
+\section{The overlap of the current with the charges}\label{sec:overlap}
+
+\subsection{Traces as products of maps}
+Let $\cV$ be a finite-dimensional auxiliary space. For each site $x$ let $W^{(1)}_x,W^{(2)}_x\in\End(\C^2\otimes\cV)$ and $O_x\in\End(\C^2)$, and put
+\[
+ \Phi_x(Z)=\tau_0\bigl[(O_x\otimes\id)\,W^{(1)\dagger}_x(\id\otimes Z)\,W^{(2)}_x\bigr]\qquad(Z\in\End\cV).
+\]
+Writing out matrix elements gives
+\begin{equation}\label{eq:layers}
+ \tr\Bigl(\Bigl(\prod_xO_x\Bigr)\bigl(\Tr_\cV W^{(1)}_1\cdots W^{(1)}_L\bigr)^\dagger\,\Tr_\cV W^{(2)}_1\cdots W^{(2)}_L\Bigr)=\Tr_{\End\cV}(\Phi_L\circ\cdots\circ\Phi_1),
+\end{equation}
+and $\norm{\Phi_x}_{2\to2}\le\norm{O_x}_{\mathrm{op}}\norm{W^{(1)}_x}_{\mathrm{op}}\norm{W^{(2)}_x}_{\mathrm{op}}$. Let $\Pi(Z)=(\tr Z)\id$. For every linear map $\Phi$ on $\End\cV$ we have $\Tr(\Phi\Pi)=\tr(\Phi(\id))$ and $\abs{\Tr\Phi}\le(\dim\cV)^2\norm\Phi_{2\to2}$. So when a long product contains a block $\Psi^k$ with $\Psi^k\approx\Pi$, the trace is approximately the normalised trace of the remaining maps, applied cyclically to $\id$, starting after the block.
+
+\subsection{One charge}
+For $\cV=V_a$, $\Lx=\Lx_a(\lambda)$, let $\cE(A)=\tau_0(\Lx^\dagger A\Lx)$ and $\cE_c(A)=\tau_0(\sigma^c\Lx^\dagger A\Lx)$. With $D=D_a(\lambda)$, a direct computation gives
+\begin{align}
+ D\,\cE(A)&=(\lambda^2+\tfrac14)A+\sS^cA\sS^c,\label{eq:E}\\
+ D\,\cE_c(A)&=i\lambda[A,\sS^c]+\tfrac12\{A,\sS^c\}+i\eps_{cde}\sS^dA\sS^e.\label{eq:Ec}
+\end{align}
+Under the adjoint action $\End V_a$ splits into spins $j=0,\dots,a-1$, and $\sS^cA\sS^c=(s_a-\frac{j(j+1)}2)A$ on spin $j$. So $\cE$ is Hermitian and acts there by $e_j=1-\frac{j(j+1)}{2D}$. For $\lambda=\lambda_a$ we have $0<e_{a-1}=\frac1a\le e_j\le e_1=1-\frac1D$ for $j\ge1$, hence $\norm{\cE^k-\Pi}_{2\to2}\le e_1^k$.
+
+\begin{lemma}\label{lem:ids}
+With $D=D_a(\lambda)$:
+\begin{enumerate}
+\item $\eps_{pqr}\,\cE_q(\sS^p)=-\dfrac{2\lambda}{D}\sS^r$;
+\item $\cE_r(\sS^r)=\dfrac{2s_a}{D}\id$;
+\item $\tr\cE_q(B)=\dfrac2D\tr(B\sS^q)$ and $\eps_{pqr}\tr\bigl(\cE_p(\sS^r)\sS^q\bigr)=-\dfrac{2\lambda s_a}{D}$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Use $\eps_{cde}\sS^c\sS^d=i\sS^e$ and~\eqref{eq:Ec}. (a) The commutator term gives $i\lambda\eps_{pqr}\,i\eps_{pqe}\sS^e=-2\lambda\sS^r$; the anticommutator is symmetric in $p,q$; and $i\eps_{pqr}\eps_{qde}\sS^d\sS^p\sS^e=i(\sS^r\sS^p\sS^p-\sS^p\sS^p\sS^r)=0$. (b) The terms are $0$, $s_a$ and $i\eps_{rde}\sS^d\sS^r\sS^e=s_a$. (c) First, $D\tr\cE_q(B)=\tr(B\sS^q)+i\eps_{qde}\tr(B\sS^e\sS^d)=2\tr(B\sS^q)$. Second, the commutator term gives $i\lambda\eps_{pqr}\,i\eps_{rpe}\tr(\sS^e\sS^q)=-2\lambda s_a$, the anticommutator term vanishes by antisymmetry, and $i\eps_{pqr}\eps_{pde}\tr(\sS^d\sS^r\sS^e\sS^q)=i\bigl[\tr(\sS^q\sS^r\sS^r\sS^q)-\tr(\sS^r\sS^r\sS^q\sS^q)\bigr]=0$.
+\end{proof}
+
+\begin{proposition}\label{prop:overlap}
+Let $b_L=\tr(j_0MX_a)$ and $b_a=-\dfrac{\lambda_as_a}{3D_a^2}=-\dfrac{\lambda_a(a^2-1)}{12D_a^2}$. For $L\ge5$,
+\[
+ \abs{b_L-b_a}\le(L^2a^2+D_a)\,e_1^{(L-4)/3},\qquad e_1=1-\frac1{D_a}.
+\]
+\end{proposition}
+\begin{proof}
+The operator $j_0=\frac i2(S^+_0S^-_1-S^-_0S^+_1)$ annihilates the states with $S^3_0+S^3_1\ne0$, so $j_0(S^3_0+S^3_1)=0$. So only the sites $z\notin\{0,1\}$ of $M$ contribute. By rotation invariance of $X_a$, $\tr\bigl((\bS_0\times\bS_1)^rS^r_zX_a\bigr)$ does not depend on $r$. Hence
+\[
+ b_L=\frac1{24}\sum_{z\ne0,1}\sum_y\eps_{pqr}\tr\bigl(\sigma^p_0\sigma^q_1\sigma^r_z\,T_a^\dagger\widehat T^{(y)}_a\bigr),
+\]
+where $\widehat T^{(y)}_a$ is the term of $\widehat T_a$ with $\widehat\Lx$ at site $y$. Each summand is of the form~\eqref{eq:layers}. The maps at sites other than $0,1,z,y$ are $\cE$. There is no site between $0$ and $1$, so among the at most three runs of $\cE$ between consecutive special sites one has length at least $(L-4)/3>0$. Replace the power of $\cE$ in a longest run by $\Pi$. Since $\dim V_a=a$, $\eps_{pqr}$ has six nonzero entries and all maps have norm at most one, the total error is at most $L^2\cdot\frac6{24}a^2e_1^{(L-4)/3}$.
+
+After the replacement, the term is the normalised trace of the other maps applied to $\id$, starting with the first special site after the run. If at that site there is $\sigma$ but no $\widehat\Lx$, the result is $\tau_0(\sigma)\id=0$; if there is $\widehat\Lx$ but no $\sigma$, it is $\tau_0(\bs\cdot\bsS)\id/D_a=0$ by~\eqref{eq:Laxhat}. So the first site is $y\in\{0,1,z\}$, where the map gives $\tau_0(\sigma^r\Lx^\dagger\widehat\Lx)=\sS^r/D_a$. The case $y=1$ is impossible, since the run before site $1$ is empty. There remain two cases.
+
+(i) $y=0$, order $0,1,z$, with $k=z-2$ maps $\cE$ between $1$ and $z$. By Lemma~\ref{lem:ids}(a),(b) the value is $\frac1{24}\cdot\frac1{D_a}\cdot\bigl(-\frac{2\lambda_a}{D_a}\bigr)e_1^k\cdot\frac{2s_a}{D_a}=-\frac{\lambda_as_a}{6D_a^3}e_1^k$.
+
+(ii) $y=z$, order $z,0,1$, with $k=L-1-z$ maps $\cE$ between $z$ and $0$. By Lemma~\ref{lem:ids}(c) the value is $\frac1{24}\cdot\frac{e_1^k}{D_a}\cdot\frac2{D_a}\cdot\bigl(-\frac{2\lambda_as_a}{D_a}\bigr)$, the same as in (i).
+
+Case (i) occurs for those $z$ for which the run from $z$ to $0$ is a longest one, that is, for $k=0,1,\dots$ up to about $(L-3)/2$, and similarly for (ii). Completing both geometric series with $\sum_{k\ge0}e_1^k=D_a$ gives $2\cdot\bigl(-\frac{\lambda_as_a}{6D_a^3}\bigr)D_a=b_a$, and the two tails together are at most $D_ae_1^{(L-4)/3}$.
+\end{proof}
+
+\begin{remark}
+The same argument works for every real $\lambda$, since then $\abs{e_j}<1$ for $j\ge1$, and gives $\lim_L\tr(j_0MX_a(\lambda))=-\frac{\lambda(a^2-1)}{12D_a(\lambda)^2}$. This is the derivative of the overlap with respect to the magnetisation at zero field, and it agrees, up to the sign convention of the current, with the leading term conjectured in~\cite[Eq.~(73) of the supplemental material]{MKP17}. We do not use this.
+\end{remark}
+
+\section{A spectral gap for two charges}\label{sec:gap}
+
+In this section $a,b\ge2$ are fixed, $\lambda=\lambda_a$, $\lambda'=\lambda_b$, $\cV=V_a\otimes V_b$, $n=ab\ge4$, $W=\Lx_a(\lambda)\Lx_b(\lambda')$ (unitary on $\C^2\otimes\cV$) and
+\[
+ \cF(Z)=\tau_0\bigl[W^\dagger(\id\otimes Z)W\bigr]\qquad(Z\in\End\cV).
+\]
+Then $\norm\cF_{2\to2}\le1$, $\cF(\id)=\id$ and $\tr\cF(Z)=\tr Z$, so $\cF\Pi=\Pi\cF=\Pi$.
+
+\begin{lemma}\label{lem:gap}
+If $\tr Z=0$, then $\norm{\cF(Z)}_2\le(1-\gamma)\norm Z_2$ with $\gamma=\dfrac1{32\,n^{10}}$. Hence $\norm{\cF^k-\Pi}_{2\to2}\le(1-\gamma)^k$ for $k\ge0$.
+\end{lemma}
+\begin{proof}
+Let $\norm Z_2=1$, $Z'=\cF(Z)$ and $Y=W^\dagger(\id\otimes Z)W-\id\otimes Z'$. Since $\tau_0(Y)=0$, $Y$ is orthogonal to $\id\otimes\End\cV$, and $\norm Y_2^2=1-\norm{Z'}_2^2=:d^2$. It suffices to show $d\ge1/(4n^5)$, because then $\norm{Z'}_2\le\sqrt{1-d^2}\le1-d^2/2$.
+
+Write $W=w_0+\sigma^cw_c$ with $w_\mu\in\End\cV$; then $\norm{w_\mu}_{\mathrm{op}}\le1$. With $\varpi=\sqrt{D_aD_b}=n/2$, $u=\lambda+\frac i2$, $u'=\lambda'+\frac i2$, we have $W=\varpi^{-1}(u+i\bs\cdot\bsS)(u'+i\bs\cdot\bsS')$, hence
+\begin{equation}\label{eq:w}
+ w_0=\frac{uu'-\mathsf C}{\varpi},\qquad w_c=\frac i\varpi\bigl(u'\sS^c+u\,\sS'^c-\mathsf X^c\bigr).
+\end{equation}
+From $(\id\otimes Z)W=W(\id\otimes Z')+WY$ and $W^\dagger(\id\otimes Z)=(\id\otimes Z')W^\dagger+YW^\dagger$, taking the components along $\sigma^\mu$,
+\begin{equation}\label{eq:almost}
+ \norm{Zw_\mu-w_\mu Z'}_2\le d,\qquad\norm{w_\mu^\dagger Z-Z'w_\mu^\dagger}_2\le d\qquad(\mu=0,\dots,3).
+\end{equation}
+For $B\in\End\cV$ write $B_{ll'}=P_lBP_{l'}$, $B^{\mathrm d}=\sum_lB_{ll}$ and $B^{\mathrm o}=B-B^{\mathrm d}$.
+
+\emph{Step 1: $Z$ is almost block diagonal.} The normal operator $w_0$ equals $c_l=(uu'-\mathsf C_l)/\varpi$ on $P_l$. By~\eqref{eq:almost}, $[Z,w_0w_0^\dagger]=(Zw_0-w_0Z')w_0^\dagger-w_0(w_0^\dagger Z-Z'w_0^\dagger)$ has norm at most $2d$. Since $uu'=\lambda\lambda'-\frac14+\frac i2(\lambda+\lambda')$,
+\[
+ \varpi^2\bigl(\abs{c_l}^2-\abs{c_{l'}}^2\bigr)=(\mathsf C_l-\mathsf C_{l'})\bigl(\mathsf C_l+\mathsf C_{l'}+\tfrac12-2\lambda\lambda'\bigr).
+\]
+For $l\ne l'$ the first factor has modulus $\frac12\abs{l-l'}(l+l'+1)\ge1$. The two largest values of $\mathsf C_l$ are $\frac{(a-1)(b-1)}4$ and that number minus $\frac{a+b}2-1$, so $\mathsf C_l+\mathsf C_{l'}+\frac12\le\frac n2-(a+b-2)$, and $2\lambda\lambda'=n/2$. So the second factor has modulus at least $a+b-2\ge2\sqrt n-2\ge\sqrt n$. Hence $\bigl|\abs{c_l}^2-\abs{c_{l'}}^2\bigr|\ge4n^{-3/2}$ and $\norm{Z^{\mathrm o}}_2\le\frac12n^{3/2}d$.
+
+\emph{Step 2: $Z'$ is close to $Z^{\mathrm d}$, and $Z^{\mathrm d}$ almost commutes with $w_c$.} We have $1\ge\abs{c_l}\ge\abs{\operatorname{Im}uu'}/\varpi=\frac{a+b}{2n}\ge n^{-1/2}$. The $(l,l')$ block of $Zw_0-w_0Z'$ is $c_{l'}Z_{ll'}-c_lZ'_{ll'}$. Therefore $\norm{Z'^{\mathrm d}-Z^{\mathrm d}}_2\le\sqrt n\,d$ and $\norm{Z'^{\mathrm o}}_2\le\sqrt n\,(\norm{Z^{\mathrm o}}_2+d)$, so $\norm{Z'-Z^{\mathrm d}}_2\le(\frac12n^2+2\sqrt n)d\le\frac34n^2d$. Then
+\[
+ [Z^{\mathrm d},w_c]=(Zw_c-w_cZ')-Z^{\mathrm o}w_c+w_c(Z'-Z^{\mathrm d})
+\]
+has norm at most $d+\frac12n^{3/2}d+\frac34n^2d\le1.1\,n^2d=:d_2$.
+
+\emph{Step 3: each block is almost scalar.} By the Wigner--Eckart theorem, $P_l\sS^cP_l=\beta_lP_l\Lambda^cP_l$ and $P_l\sS'^cP_l=(1-\beta_l)P_l\Lambda^cP_l$ with $\beta_l\in\R$ and $\boldsymbol\Lambda=\bsS+\bsS'$ (if $l=0$ both sides vanish and the block is one-dimensional). By~\eqref{eq:w} and~\eqref{eq:X}, $P_lw_cP_l=g_l\Lambda^cP_l$ with $g_l=\frac i\varpi(u'\beta_l+u(1-\beta_l))$, so $\abs{g_l}\ge\frac1\varpi\operatorname{Im}(u'\beta_l+u(1-\beta_l))=\frac1{2\varpi}=\frac1n$. The $(l,l)$ block of $[Z^{\mathrm d},w_c]$ is $g_l[Z_{ll},\Lambda^c]$, hence $\sum_{l,c}\norm{[Z_{ll},\Lambda^c]}_2^2\le3n^2d_2^2$. On the traceless part of $\End(P_l\cV)$ the operator $\sum_c[\Lambda^c,[\Lambda^c,\cdot\,]]$ is at least $2$. So with $z_l$ the normalised trace of $Z_{ll}$ on the block and $Z^{\mathrm s}=\sum_lz_lP_l$,
+\[
+ \norm{Z^{\mathrm d}-Z^{\mathrm s}}_2^2\le\tfrac32n^2d_2^2,\qquad\norm{Z^{\mathrm d}-Z^{\mathrm s}}_2\le1.23\,n\,d_2 .
+\]
+
+\emph{Step 4: the block scalars are almost equal.} We have $\norm{[Z^{\mathrm s},w_c]}_2\le d_2+2\cdot1.23\,nd_2\le2.8\,nd_2=:d_3$. Its $(l,l-1)$ block is $(z_l-z_{l-1})P_lw_cP_{l-1}$. Since $P_l\sS'^cP_{l-1}=-P_l\sS^cP_{l-1}$, \eqref{eq:w} and~\eqref{eq:X} give $P_lw_cP_{l-1}=\frac i\varpi(\lambda'-\lambda+il)P_l\sS^cP_{l-1}$. By Lemma~\ref{lem:omega}, $\sum_c\norm{P_l\sS^cP_{l-1}}_2^2=\omega_l/n\ge l/(2n)$, so $\sum_c\norm{P_lw_cP_{l-1}}_2^2\ge\frac{l^3}{2\varpi^2n}\ge\frac2{n^3}$. Hence $\abs{z_l-z_{l-1}}\le(3d_3^2n^3/2)^{1/2}\le3.5\,n^{5/2}d_2$. There are at most $\sqrt n$ values of $l$, and $0=\tr Z=\sum_l\frac{2l+1}nz_l$, so $\max\abs{z_l}\le3.5\,n^3d_2$ and $\norm{Z^{\mathrm s}}_2\le3.5\,n^3d_2$.
+
+\emph{Conclusion.} $1=\norm Z_2\le\norm{Z^{\mathrm o}}_2+\norm{Z^{\mathrm d}-Z^{\mathrm s}}_2+\norm{Z^{\mathrm s}}_2\le\frac12n^{3/2}d+3.6\,n^3\cdot1.1\,n^2d\le4n^5d$. The last statement holds because $\cF^k-\Pi=(\cF-\Pi)^k$ for $k\ge1$.
+\end{proof}
+
+\begin{lemma}\label{lem:omega}
+If $l-1$ and $l$ both occur in $V_a\otimes V_b$, then
+\[
+ \omega_l:=\sum_c\Tr(P_l\sS^cP_{l-1}\sS^c)=\frac{\bigl(l^2-\frac{(a-b)^2}4\bigr)\bigl(\frac{(a+b)^2}4-l^2\bigr)}{4l}\ge\frac l2 .
+\]
+\end{lemma}
+\begin{proof}
+Let $P_l\sS^cP_l=\beta_lP_l\Lambda^cP_l$. By rotation invariance, $\sum_cP_l\sS^cP_{l\mp1}\sS^cP_l=f^{\mp}P_l$ for scalars $f^\mp$, and $\sum_cP_l\sS^cP_l\sS^cP_l=\beta_l^2l(l+1)P_l$. Since $\sS^c\sS^c=s_a$, $f^-+f^+=s_a-\beta_l^2l(l+1)=:B$. Next, $\sS^c\mathsf C\sS^c=s_a\mathsf C+i\sS^c\mathsf X^c=s_a\mathsf C-\mathsf C$. Taking the $l$ block and subtracting $\mathsf C_l$ times the previous identity gives $-lf^-+(l+1)f^+=-\mathsf C_l$. Hence $\omega_l=(2l+1)f^-=(l+1)B+\mathsf C_l$. Insert $\beta_l=\frac{l(l+1)+s_a-s_b}{2l(l+1)}$ and $\mathsf C_l$, and put $\delta_\mp=\frac{a\mp b}2$; one finds $4l\omega_l=(l^2-\delta_-^2)(\delta_+^2-l^2)$. Finally $\abs{\delta_-}+1\le l\le\delta_+-1$ gives $l^2-\delta_-^2\ge l$ and $\delta_+^2-l^2\ge2l$.
+\end{proof}
+
+\begin{lemma}\label{lem:other}
+On $\End V_a\otimes\End V_b$ let $\cG(A\otimes B)=\tau_0\bigl[(\Lx^\dagger A\Lx)(\Lx'^\dagger B\Lx')\bigr]$, with $\Lx=\Lx_a(\lambda_a)$, $\Lx'=\Lx_b(\lambda_b)$. Then $\cG$ and $\cF$ have the same nonzero eigenvalues with the same algebraic multiplicities. So $1$ is a simple eigenvalue of $\cG$ and all other eigenvalues have modulus at most $1-\gamma$. This includes $b=a$, with two different auxiliary spaces.
+\end{lemma}
+\begin{proof}
+On a ring of any length $m\ge1$, writing out matrix elements as for~\eqref{eq:layers} gives $\tr(T_a^\dagger T_aT_b^\dagger T_b)=\Tr(\cG^m)$. By Corollary~\ref{cor:comm}, $T_a^\dagger T_aT_b^\dagger T_b=(T_aT_b)^\dagger(T_aT_b)$, whose trace is $\Tr(\cF^m)$ by~\eqref{eq:layers}. So $\Tr\cG^m=\Tr\cF^m$ for all $m\ge1$.
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:log}}\label{sec:log}
+
+Let $C_L$ be the current correlation function of the ring and $D_L(t)=\int_{-t}^t(1-\abs s/t)C_L(s)\,ds$.
+
+\subsection{The inequality}
+\begin{proposition}\label{prop:CS}
+Let $Q$ be translation invariant with $[Q,H]=[Q,M]=0$ and $MQ\ne0$, and let $b_Q=\tr(j_0MQ)$. For all $t>0$,
+\[
+ D_L(t)\ge\frac tL\cdot\frac{\abs{b_Q}^2}{L^{-2}\tr(Q^\dagger M^2Q)} .
+\]
+\end{proposition}
+\begin{proof}
+Let $A=\sum_x\int_0^tj_x(s)\,ds$. It is Hermitian and $\tr(A^2)=L\,t\,D_L(t)$. Since $MQ$ commutes with $H$ and is translation invariant, $\tr(j_x(s)MQ)=b_Q$, so $\tr(AMQ)=Ltb_Q$. The Cauchy--Schwarz inequality gives $L^2t^2\abs{b_Q}^2\le LtD_L(t)\,\tr\bigl((MQ)^\dagger MQ\bigr)$, and $(MQ)^\dagger MQ=Q^\dagger M^2Q$.
+\end{proof}
+
+\subsection{The Gram matrix}
+For $\nu\in\R$ define
+\[
+ F_{ab}(\nu)=\frac1{ab}\sum_{l=\frac{\abs{a-b}}2+1}^{\frac{a+b}2-1}\frac{l\,\bigl(l^2-\frac{(a-b)^2}4\bigr)\bigl(\frac{(a+b)^2}4-l^2\bigr)}{\nu^2+l^2}
+\]
+(a sum of $\min(a,b)-1$ terms). The next formula was found in~\cite[Eqs.~(22), (23)]{IMP15}.
+\begin{proposition}\label{prop:kernel}
+$\displaystyle\lim_{L\to\infty}\frac1L\tr(X_a^\dagger X_b)=k_{ab}:=\frac{F_{ab}(\lambda_a-\lambda_b)}{D_aD_b}$.
+\end{proposition}
+\begin{proof}
+We have $X_a^\dagger X_b=\widehat T_a^\dagger T_aT_b^\dagger\widehat T_b$. In this order, matrix elements give maps on $\End V_a\otimes\End V_b$ as in Lemma~\ref{lem:other}; at sites without $\widehat\Lx$ the map is $\cG$.
+
+\emph{Eigenvectors of $\cG$.} Unitarity gives $\cG(\id\otimes\id)=\id\otimes\id$. Let $\Rm$ be the unitary matrix of Lemma~\ref{lem:RLL} with $u-v=\nu:=\lambda_a-\lambda_b$, so that $\Lx'\Lx\Rm=\Rm\Lx\Lx'$, and define $\mathsf r(A\otimes B)=\frac1{ab}\Tr_{V_a\otimes V_b}[A\Rm B\Rm^{-1}]$. Then $\mathsf r(\id\otimes\id)=1$ and $\mathsf r\circ\cG=\mathsf r$. To see the second identity, write $\mathsf r(\cG(A\otimes B))=\frac1{2ab}\Tr[\Lx^\dagger A\Lx\,\Rm\,\Lx'^\dagger B\Lx'\,\Rm^{-1}]$, with the trace over $\C^2\otimes V_a\otimes V_b$. Use successively $\Lx\Rm\Lx'^\dagger=\Lx'^\dagger\Rm\Lx$; $\Lx B=B\Lx$; $\Lx\Lx'\Rm^{-1}=\Rm^{-1}\Lx'\Lx$; cyclicity and $\Lx\Lx^\dagger=\id$; and $\Lx'A\Lx'^\dagger=A$. The expression becomes $\frac1{2ab}\Tr[A\Rm B\Rm^{-1}]$, and the trace over $\C^2$ gives the factor $2$. Hence $\cG^k\to(\id\otimes\id)\,\mathsf r(\cdot)$ geometrically.
+
+\emph{The limit.} By translation invariance, $\frac1L\tr(X_a^\dagger X_b)=\sum_{y'}\tr\bigl(\widehat T^{(0)\dagger}_aT_aT_b^\dagger\widehat T^{(y')}_b\bigr)$. Removing the sites $0,y'$ leaves a run of $\cG$ of length at least $(L-2)/2$, which may be replaced by $(\id\otimes\id)\mathsf r$ with a total error tending to zero. Then the first special site acts on $\id\otimes\id$. If $y'\ne0$, the result contains $\tau_0(\bs\cdot\bsS)/D_a=0$ or $\tau_0(\bs\cdot\bsS')/D_b=0$. If $y'=0$, it is $\tau_0\bigl[(\bs\cdot\bsS)(\bs\cdot\bsS')\bigr]/(D_aD_b)=\bsS\cdot\bsS'/(D_aD_b)$. So the limit is $\mathsf r(\bsS\cdot\bsS')/(D_aD_b)$.
+
+\emph{Evaluation.} Since $[\Lambda^c,\Rm]=0$ and $\Tr(\sS^c\sS'^c)=0$,
+\begin{align*}
+ ab\,\mathsf r(\bsS\cdot\bsS')&=\Tr(\sS^c\sS^c)-\Tr(\sS^c\Rm\sS^c\Rm^{-1})=\sum_{l,l'}\Bigl(1-\frac{\rho_l}{\rho_{l'}}\Bigr)\Tr(P_{l'}\sS^cP_l\sS^c)\\
+ &=\sum_l\omega_l\Bigl(2-\frac{\rho_l}{\rho_{l-1}}-\frac{\rho_{l-1}}{\rho_l}\Bigr)=\sum_l\omega_l\,\frac{4l^2}{\nu^2+l^2}.
+\end{align*}
+Insert Lemma~\ref{lem:omega}.
+\end{proof}
+
+\begin{proposition}\label{prop:M2}
+Let $\gamma\le1/(32n^{10})$ with $n=ab$, and $L\ge8$. Then
+\[
+ \Bigl|\frac4{L^2}\tr(M^2X_a^\dagger X_b)-k_{ab}\Bigr|\le\frac{75}{L\gamma^3}+\bigl(2L^2n^2+\gamma^{-1}\bigr)(1-\gamma)^{(L-4)/4}.
+\]
+\end{proposition}
+\begin{proof}
+By Corollary~\ref{cor:comm}, $X_a^\dagger X_b=(\widehat T_aT_b)^\dagger(T_a\widehat T_b)$, so~\eqref{eq:layers} applies with $\cV=V_a\otimes V_b$. Since $4M^2=\sum_{z,z'}\sigma^3_z\sigma^3_{z'}$,
+\[
+ 4\tr(M^2X_a^\dagger X_b)=\sum_{z,z',y,y'}\Tr(\Phi_L\cdots\Phi_1),
+\]
+where $\Phi_x$ is determined by the set $B_x$ of those labels $y,y',z,z'$ that are placed at $x$. Here $O_x=(\sigma^3)^{\#(B_x\cap\{z,z'\})}$; the operator $W^{(1)}_x$ is $\widehat\Lx_a\Lx_b$ if $y\in B_x$ and $W$ otherwise; and $W^{(2)}_x$ is $\Lx_a\widehat\Lx_b$ if $y'\in B_x$ and $W$ otherwise. All $\Phi_x$ have norm at most one, and $\Phi_x=\cF$ if $B_x=\emptyset$. We use four facts.
+\begin{enumerate}[label=\textup{(F\arabic*)},leftmargin=3em]
+\item If $B=\{z\}$ or $\{z'\}$: $\Phi(\id)=\tau_0(\sigma^3W^\dagger W)=0$.
+\item If $B=\{y'\}$: $\Phi(\id)=\tau_0(\Lx_b^\dagger\Lx_a^\dagger\Lx_a\widehat\Lx_b)=\tau_0(\bs\cdot\bsS')/D_b=0$.
+\item If $B=\{y\}$: $\tr\Phi(\id)=\tr(\Lx_b^\dagger\widehat\Lx_a^\dagger\Lx_a\Lx_b)=\tr(\bs\cdot\bsS)/D_a=0$, with the trace over the whole space.
+\item A chain containing exactly one insertion of $\sigma^3$, all other factors being $\cF$, $\cF^k-\Pi$ or maps with labels $y,y'$ only, has normalised trace zero when applied to $\id$. The reason is that conjugation by $e^{i\pi(\sS^1+\sS'^1)}$, together with the same rotation of the physical spin, preserves $W$, $\widehat\Lx_a\Lx_b$, $\Lx_a\widehat\Lx_b$, $\Pi$ and $\id$, and changes the sign of $\sigma^3$.
+\end{enumerate}
+
+\emph{Terms with $z=z'$.} Since $(\sigma^3)^2=1$, their sum is $L\tr(X_a^\dagger X_b)$.
+
+\emph{The error in $L^{-1}\tr(X_a^\dagger X_b)$.} Fix $y=0$ by translation invariance. Replace the longer run of $\cF$ (length at least $(L-2)/2$; in case of a tie the run from $y'$ to $y$) by $\Pi$, with total error at most $Ln^2(1-\gamma)^{(L-2)/2}$. For $y'=y$ one gets a constant $\beta_0=\tr\Phi_{\{y,y'\}}(\id)$. For $y'\ne y$, a chain starting at $y'$ vanishes by (F2). A chain starting at $y$, with $k\le(L-2)/2$ maps $\cF$ before $y'$, has by (F3) the value $\beta_1(k)=\tr\Phi_{\{y'\}}(\cF^k-\Pi)\Phi_{\{y\}}(\id)$, with $\abs{\beta_1(k)}\le(1-\gamma)^k$. So $L^{-1}\tr(X_a^\dagger X_b)$ differs from $k^\infty=\beta_0+\sum_{k\ge0}\beta_1(k)$ by at most $(Ln^2+\gamma^{-1})(1-\gamma)^{(L-2)/2}$. Letting $L\to\infty$, Proposition~\ref{prop:kernel} gives $k^\infty=k_{ab}$.
+
+\emph{Terms with $z\ne z'$.} There are at most four special sites and a longest run of $\cF$ has length at least $(L-4)/4$. Replacing it by $\Pi$ costs in total at most $L^4n^2(1-\gamma)^{(L-4)/4}$. What remains is $\tr[\Phi_{p_m}\cF^{k_{m-1}}\cdots\cF^{k_1}\Phi_{p_1}(\id)]$ with $m\le4$. Write every $\cF^{k}$ as $\Pi+(\cF^k-\Pi)$ and expand. Each choice of $\Pi$ cuts the chain, and the term factorises into normalised traces of the pieces applied to $\id$. A term cut into two or more pieces vanishes. If some piece carries only one label, it vanishes by (F1)--(F3). Otherwise there are two pieces with two labels each. If they are $\{y,y'\}$ and $\{z,z'\}$, the second consists of two sites $z\ne z'$ and vanishes by (F1). If they are $\{y,z\},\{y',z'\}$ or $\{y,z'\},\{y',z\}$, each contains one $\sigma^3$ and (F4) applies. So only the uncut term survives, and it is at most $(1-\gamma)^{k_1+\dots+k_{m-1}}$. A configuration is determined by the site $p_1$, by the order and coincidences of the four labels (at most $75$ possibilities) and by the gaps $k_i$. Hence the sum of the uncut terms is at most $75L\gamma^{-3}$.
+
+Adding the three estimates and dividing by $L^2$ proves the claim.
+\end{proof}
+
+\begin{lemma}\label{lem:F}
+$0<F_{ab}(\nu)\le\frac23\bigl(\min(a,b)^2-1\bigr)$ for all $\nu\in\R$.
+\end{lemma}
+\begin{proof}
+Let $m=\min(a,b)$, $m'=\max(a,b)$, $\delta_\mp=(m'\mp m)/2$ and $l=\delta_-+i$, $1\le i\le m-1$. Dropping $\nu^2$, each term of $abF_{ab}$ is at most $(l+\delta_-)\,i\,(m-i)(\delta_++l)/l\le4m'\,i(m-i)$. Now $\sum_{i=1}^{m-1}i(m-i)=m(m^2-1)/6$.
+\end{proof}
+
+\subsection{Conclusion}
+For $A\ge2$ let
+\[
+ Q=\sum_{a=2}^Ac_aX_a,\qquad c_a=\frac{D_a}{a^2-1}\in(0,1),\qquad h_A=\sum_{a=2}^A\frac1a .
+\]
+Since $c_ab_a=-\lambda_a/(12D_a)=-1/(12a)$, we have $\sum_ac_ab_a=-h_A/12$. Let
+\[
+ K_A=\frac14\sum_{a,b=2}^Ac_ac_bk_{ab}=\frac14\sum_{a,b=2}^A\frac{F_{ab}(\lambda_a-\lambda_b)}{(a^2-1)(b^2-1)} .
+\]
+By Lemma~\ref{lem:F}, grouping the pairs by their minimum $m$ and maximum $m'$,
+\[
+ 0<K_A\le\frac16\Bigl[\sum_{a=2}^A\frac1{a^2-1}+2\sum_{m=2}^A\sum_{m'>m}\frac1{m'^2-1}\Bigr]\le\frac16\Bigl(\frac34+2h_A\Bigr),
+\]
+since $\sum_{a\ge2}\frac1{a^2-1}=\frac34$ and $\sum_{m'>m}\frac1{m'^2-1}\le\frac1m$.
+
+Now fix $\kappa>6e$, let $L=\lceil\kappa t\rceil$ and $A=\lfloor L^{1/63}\rfloor$. For $a,b\le A$ we have $ab\le A^2$, so Propositions~\ref{prop:overlap} and~\ref{prop:M2} apply with $\gamma=1/(32A^{20})$ and $1-e_1\ge A^{-2}$. Since $M$ commutes with $X_a$,
+\[
+ \Bigl|\frac1{L^2}\tr(Q^\dagger M^2Q)-K_A\Bigr|\le\frac{A^2}4\Bigl[\frac{75\cdot32^3A^{60}}L+\bigl(2L^2A^4+32A^{20}\bigr)e^{-\gamma(L-4)/4}\Bigr]\to0,
+\]
+because $L\ge A^{63}$. Likewise $\abs{\tr(j_0MQ)+h_A/12}\le A(L^2A^2+A^2)e^{-(L-4)/(3A^2)}\to0$. In particular $MQ\ne0$ for large $t$, and Proposition~\ref{prop:CS} gives
+\[
+ D_L(t)\ge\frac tL\cdot\frac{\bigl(h_A/12-o(1)\bigr)^2}{\frac16\bigl(\frac34+2h_A\bigr)+o(1)}=\frac{1+o(1)}{48\,\kappa}\,h_A,\qquad h_A=\ln A+O(1)=\frac{\ln t}{63}+O(1).
+\]
+By Lemma~\ref{lem:corr}(d) (here $v=3$ and $\kappa>6e$), $\abs{D(t)-D_L(t)}\to0$. Hence $\liminf_tD(t)/\ln t\ge1/(48\cdot63\,\kappa)$ for every $\kappa>6e$, and therefore
+\[
+ \liminf_{t\to\infty}\frac{D(t)}{\ln t}\ge\frac1{48\cdot63\cdot6e}>2\times10^{-5}.\qed
+\]
+
+\section{Conditional results and limits of the method}\label{sec:cond}
+
+This section states what further information would give stronger conclusions, and shows by examples where the inequalities of Section~\ref{sec:key} stop. None of the hypotheses below is known for the Heisenberg chain.
+
+\subsection{Bounds at sparse times, and monotonicity}
+\begin{theorem}\label{thm:sparse}
+Let $1<\beta<\frac32$ and $1<\theta<\frac6\beta-3$. Suppose that for every large $X$ there is $Z\in[X,X^\theta]$ with $\Es(Z)\le Z^\beta$. Then there is $\eps>0$ with $D(t)\ge t^\eps$ for all large $t$.
+\end{theorem}
+\begin{proof}
+Choose $\nu>\frac1{2(2-\beta)}$ with $\nu\theta\beta<\frac32$; this is possible because $\theta<\frac{3(2-\beta)}\beta$. Given a large $t$, take $Z\in[t^\nu,t^{\nu\theta}]$ with $\Es(Z)\le Z^\beta$. If $Z\le t$, Lemma~\ref{lem:posdef}(d) gives $\Es(t)\le4t^2Z^{\beta-2}\le4t^{2-\nu(2-\beta)}$. If $Z>t$, then $\Es(t)\le t^{\nu\theta\beta}$. In both cases $\Es(t)\le t^{\frac32-\eta}$ with a fixed $\eta>0$, and the second bound in~\eqref{eq:products} gives $E(t)\ge t^{1+\eta/3}$.
+\end{proof}
+\begin{corollary}\label{cor:mono}
+Let $\delta>0$. Each of the following implies the stated bound for all large $T$.
+\begin{enumerate}
+\item If $D(t)\le t^{\frac12-\eta}$ for all large $t$, where $\eta>0$, then $D(T)\ge T^{\eta-\delta}$.
+\item If $D(s)\le C_*D(t)$ whenever $0<s\le t$ and $t$ is large, then $D(T)\ge T^{\frac14-\delta}$. This applies if $C\ge0$.
+\item If $E(s)\le C_*E(t)$ whenever $0<s\le t$ and $t$ is large, then $D(T)\ge T^{\frac15-\delta}$. This applies if $\int_0^tC\ge0$ for all large $t$.
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+(a) Here $\Ds(T)\le\Ds(t_0)+T^{\frac12-\eta}$ for a fixed $t_0$; use the first bound in~\eqref{eq:products}. (b) $\Ds(T)\le C_*D(T)$; use the same bound. If $C\ge0$, then $D$ is nondecreasing. (c) $\Es(T)\le C_*E(T)$; use the second bound in~\eqref{eq:products}. If $\int_0^tC\ge0$ for $t\ge t_0$, then $E$ is nondecreasing on $[t_0,\infty)$, and by Theorem~\ref{thm:key}(a) the earlier values are dominated by $E(t)$ for large $t$.
+\end{proof}
+The hypotheses of Theorem~\ref{thm:sparse} and of Corollary~\ref{cor:mono} hold if $D(t)$ behaves like $t^{1/3}$. Both results hold for $\mathrm{SU}(N)$ chains with fixed $N$.
+
+\subsection{Decorrelation of the charge and the exponent \texorpdfstring{$1/3$}{1/3}}
+On the ring of Section~\ref{sec:charge} let $\Delta_\ell(\tau)=\norm{\cY(\tau)-\cY}^2$, where $\cY$ is the charge with cut-off length $\ell$. Proposition~\ref{prop:change} bounds $\Delta_\ell(\tau)$ for $\tau\le\ell/44$. Splitting $[0,\tau]$ into intervals of length at most $\ell/44$ and using the triangle inequality gives, for all $0<\tau\le T$,
+\begin{equation}\label{eq:known}
+ \Delta_\ell(\tau)\le e^{11\sqrt{\ln T}}\Bigl(1+\frac\tau\ell\Bigr)^2\frac{\Es_L(\ell)}\ell .
+\end{equation}
+This allows the changes in successive intervals to add up coherently. Any bound that improves on this gives a better exponent.
+
+\begin{proposition}\label{prop:dyadic}
+Let $\tau_i=2^{-i}T$ and let $\ell$ be an integer in $[44\ln^2T,T]$. If
+\begin{equation}\label{eq:sum}
+ \sum_{i\ge1,\ \tau_i\ge\ell/88}\frac{\bigl(\Delta_\ell(\tau_i)E_L(\tau_i)\bigr)^{1/2}}{\tau_i}\le\frac1{16},
+\end{equation}
+then $E(T)\ge T^2/(65\ell)$ (for large $T$).
+\end{proposition}
+\begin{proof}
+Let $\bar\psi(\tau)=\tau^{-1}\ip\cY{A_\tau}$. Since $A_{2\tau}=A_\tau+A_\tau(\tau)$ and $\ip\cY{A_\tau(\tau)}=\ip{\cY(-\tau)}{A_\tau}$,
+\[
+ \bar\psi(2\tau)-\bar\psi(\tau)=\frac1{2\tau}\ip{\cY(-\tau)-\cY}{A_\tau},\qquad\abs{\bar\psi(2\tau)-\bar\psi(\tau)}\le\frac{\bigl(\Delta_\ell(\tau)E_L(\tau)\bigr)^{1/2}}{2\tau}.
+\]
+Take $m$ with $\tau_m\in(\ell/88,\ell/44]$; then $\bar\psi(\tau_m)=\frac18+\negl$ by Lemma~\ref{lem:short}. Adding the differences for $\tau=\tau_m,\dots,\tau_1$ gives $\bar\psi(T)\ge\frac18-\frac1{32}+\negl$. Hence $\ip\cY{A_T}\ge T/16$, and~\eqref{eq:Ynorm} gives $E_L(T)\ge T^2/(64\ell)$.
+\end{proof}
+
+\begin{theorem}\label{thm:third}
+Suppose that for every $\delta>0$ and all large $T$, $\Delta_\ell(\tau)\le T^\delta\,\Es_L(\tau)/\ell$ for all integers $\ell\in[44\ln^2T,T]$ and all $\tau\in[\ell/88,T]$. Then for every $\delta>0$ and all large $T$
+\[
+ D(T)\,\Ds(T)^2\ge T^{1-\delta},\qquad\Ds(T)\ge T^{\frac13-\delta},
+\]
+and there are arbitrarily large $t$ with $\frac1t\int_t^{2t}D\ge t^{\frac13-\delta}$.
+\end{theorem}
+\begin{proof}
+We have $E_L(\tau_i)\le\Es_L(\tau_i)\le\tau_i(\Ds(T)+o(1))$. So the left side of~\eqref{eq:sum} is at most
+\[
+ 2(\ln T)\,T^{\delta/2}\bigl(\Ds(T)+o(1)\bigr)\,\ell^{-1/2}.
+\] Take $\ell=\lceil T^{2\delta}\Ds(T)^2\rceil$. If $\ell\le T$, then~\eqref{eq:sum} holds and $D(T)\ge T/(65\ell)$. If $\ell>T$, then $\Ds(T)^2\ge T^{1-2\delta}/2$ and $D(T)\ge1/705$. In both cases
+\[
+ D(T)\,\Ds(T)^2\ge T^{1-2\delta}/1410,\qquad\Ds(T)^3\ge D(T)\,\Ds(T)^2 .
+\]
+ For the last statement take $t\le T$ with $D(t)=\Ds(T)$; then $t\ge8D(t)\to\infty$, and $\frac1t\int_t^{2t}D\ge D(t)/64$ as in the proof of Theorem~\ref{thm:larger}.
+\end{proof}
+
+\begin{theorem}\label{thm:any}
+Let $0\le\zeta\le\frac13$ and suppose that for every $\delta>0$ and all large $T$, $\Delta_\ell(\tau)\le T^\delta(1+\tau/\ell)^{2-2\zeta}\,\Es_L(\ell)/\ell$ for the same $\ell$ and $\tau$. Let $b_\zeta\in(0,1)$ be the root of $(1-b)^2=(2-2\zeta)b$. Then for every $b<b_\zeta$ there are arbitrarily large $t$ with $D(t)\ge t^b$ and $\frac1t\int_t^{2t}D\ge t^b/100$.
+\end{theorem}
+\begin{proof}
+Suppose $D(t)<t^b$ for all $t\ge X$. Then $E(u)\le u^{1+b}$ for $u\ge X$ and $\Es(u)\le u^{1+b}$ for $u\ge X^2$, say. Choose $\frac{1+b-2\zeta}{2-2\zeta-b}<\lambda<1-b$, which is possible exactly when $b<b_\zeta$, and let $\ell=\lceil T^\lambda\rceil$ with $T$ large. For $\tau\in[\ell/88,T]$, up to constant factors,
+\[
+ \frac{\Delta_\ell(\tau)E_L(\tau)}{\tau^2}\lesssim T^\delta\Bigl(\frac\tau\ell\Bigr)^{2-2\zeta}\ell^b\,\tau^{b-1}\lesssim T^{\delta+1+b-2\zeta-\lambda(2-2\zeta-b)} .
+\]
+The exponent is negative for small $\delta$, and~\eqref{eq:sum} has $O(\ln T)$ terms. By Proposition~\ref{prop:dyadic}, $E(T)\ge T^{2-\lambda}/130>T^{1+b}$, a contradiction.
+\end{proof}
+For $\zeta=0$ the hypothesis is~\eqref{eq:known}, and $b_0=2-\sqrt3$ agrees with Theorem~\ref{thm:larger}. Further values are $b_{0.1}=0.2845$, $b_{0.2}=0.3033$, $b_{0.25}=0.3139$ and $b_{1/3}=\frac13$. The hypotheses of Theorems~\ref{thm:third} and~\ref{thm:any} are estimates of four-point functions.
+
+\subsection{Limits of the method}
+The next two statements show that condition $(\mathrm K)$ of Section~\ref{sec:cons} together with positive definiteness does not give a power law at every time, nor a larger exponent than in Theorem~\ref{thm:larger}.
+\begin{proposition}\label{prop:example}
+Let $T_1=16$, $T_{j+1}=T_j^2$, $\omega_j=2\pi/T_j$, $\mathsf m_j=T_j^{-1/2}\ln T_j$ and $C(s)=\sum_{j\ge1}\mathsf m_j\cos(\omega_js)$. Then $C$ is continuous and positive definite, and:
+\begin{enumerate}
+\item $D(t)\ge\frac15\ln t$ for all large $t$, while $D(T_j)\le3\ln T_j$;
+\item for all large $t$ and all integers $0<\ell\le44t$ with $G_t\,\Es(\ell/44)\,\Es(t)\le\ell^3$, one has $E(t)\ge t^2/(65\ell)$.
+\end{enumerate}
+Hence $C$ satisfies condition $(\mathrm K)$ with $a=44$, $K=65$, but $D(t)\ge t^\eps$ fails along $t=T_j$.
+\end{proposition}
+\begin{proof}
+Here $E(t)=\sum_j2\mathsf m_j\omega_j^{-2}(1-\cos\omega_jt)$. Since $1-\cos x\ge2x^2/\pi^2$ for $\abs x\le\pi$,
+\[
+ E(t)\ge\frac4{\pi^2}\mathsf m_it^2\quad(t\le T_i/2),\qquad E(T_i/2)\ge\frac{4\mathsf m_i}{\omega_i^2}=\frac{T_i^{3/2}\ln T_i}{\pi^2}.
+\]
+(a) For $i\le j$ the number $T_j/T_i$ is an integer, so only the terms $i>j$ contribute to $E(T_j)$, and $E(T_j)\le T_j^2\sum_{i>j}\mathsf m_i$. Since $\mathsf m_{j+1}=2T_j^{-1}\ln T_j$ and $\sum_{i>j+1}\mathsf m_i\le\mathsf m_{j+1}/2$, we get $E(T_j)\le3T_j\ln T_j$. For the lower bound let $q=T_j\le t<q^2=T_{j+1}$. If $t\le q^2/2$, use the term $i=j+1$: $E(t)\ge0.8\ln q\cdot t^2/q$. If $t>q^2/2$, use $i=j+2$: $E(t)\ge1.6\ln q\cdot t^2/q^2$. In both cases $E(t)\ge0.4\,t\ln t$.
+
+(b) Let $q\le t\le q^2/2$. If $\ell\ge q$ the claim follows from $E(t)\ge0.8\ln q\cdot t^2/q$. If $\ell<q$, then $\Es(\ell/44)\ge c\ell^2q^{-1/2}$ and $\Es(t)\ge E(q/2)\ge cq^{3/2}$ with an absolute $c>0$, so $G_t\Es(\ell/44)\Es(t)\ge c^2G_t\ell^2q>\ell^3$ for large $t$, a contradiction. Let $q^2/2<t<q^2$. If $\ell\ge q^2$ the claim follows from $E(t)\ge1.6\ln q\cdot t^2/q^2$. If $\ell<q^2$, then $\Es(\ell/44)\ge c\ell^2q^{-1}$ and $\Es(t)\ge E(q^2/2)\ge cq^3$, so the product with $G_t$ again exceeds $\ell^3$.
+\end{proof}
+The same example shows that for conclusions drawn from $(\mathrm K)$ alone the exponents $\frac65$ in~\eqref{eq:maxima} and $\frac15$ in~\eqref{eq:avgbounds} cannot be improved for every $T$: at $T=T_j^{5/4}$ one has $\Es(T)\le T^{6/5}$ up to logarithms, and $\frac1T\int_T^{2T}D\le\Es(2T)/T\le4\Es(T)/T$.
+
+\begin{proposition}\label{prop:limit}
+Let $b_*=2-\sqrt3$ and $C(s)=\frac18(1+s^2)^{-(1-b_*)/2}$. Then $C$ is positive definite, $E(t)\sim t^{1+b_*}/(4b_*(1+b_*))$, and $C$ satisfies condition $(\mathrm K)$ with $a=44$, $K=705$.
+\end{proposition}
+\begin{proof}
+$(1+s^2)^{-\beta}=\Gamma(\beta)^{-1}\int_0^\infty u^{\beta-1}e^{-u}e^{-us^2}\,du$ is a positive superposition of positive definite functions. As $C>0$, $E$ is increasing and $\Es=E$, and the asymptotics follows from $C(s)\sim s^{b_*-1}/8$. Hence $E(t)\ge ct^{1+b_*}$ for $t\ge1$. If $\ell\ge44$ and $G_TE(\ell/44)E(T)\le\ell^3$, then $\ell^{2-b_*}\ge c'G_TT^{1+b_*}$. Since $b_*^2-4b_*+1=0$, we have $\frac{1+b_*}{2-b_*}=1-b_*$, so $T^2/(65\ell)\le E(T)$ for large $T$.
+\end{proof}
+
+\section{Formal verification}\label{sec:lean}
+
+The results for the spin-$\frac12$ chain obtained from the key inequality are formalised in Lean~4 (version 4.33.0) with Mathlib (v4.33.0), in the directory \texttt{lean/} of the accompanying repository. The function $D(t)$ is defined as in~\eqref{eq:D}, with the infinite-chain correlations obtained as limits of open chains; convergence of the limit and of the sum over $x$, and the continuity and positive definiteness of $C$, are proved there as well. The formal statements are in \texttt{Superdiffusion/Main.lean}.
+
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Statement in this paper & Lean declaration (namespace \texttt{Superdiffusion})\\
+\midrule
+Theorem~\ref{thm:power} & \texttt{theorem\_1\_2}\\
+Theorem~\ref{thm:bad}(a), (b), (c) & \texttt{theorem\_1\_3a}, \texttt{theorem\_1\_3b}, \texttt{theorem\_1\_3c}\\
+Theorem~\ref{thm:larger} & \texttt{theorem\_1\_4}, \texttt{theorem\_1\_4\_limsup}\\
+Theorem~\ref{thm:key} & \texttt{theorem\_6\_1}\\
+Theorem~\ref{thm:sparse} & \texttt{theorem\_13\_1}\\
+Corollary~\ref{cor:mono} & \texttt{corollary\_13\_2}, \texttt{corollary\_13\_2\_special}\\
+Proposition~\ref{prop:example} & \texttt{proposition\_13\_6\_log}, \texttt{\_small}, \texttt{\_key}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+These declarations depend only on the standard axioms \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}; the development contains no \texttt{sorry} and declares no axioms. Theorems~\ref{thm:log} and~\ref{thm:sun}, the identity~\eqref{eq:msd} and the other results of Section~\ref{sec:cond} are not formalised. The repository also contains scripts in \texttt{verification/} that check identities used in the proofs numerically on small systems; the proofs do not depend on them.
+
+\section{Open problems}\label{sec:open}
+
+The natural next step is a power-law lower bound $D(t)\ge ct^{\eps}$ at every large time; by Theorem~\ref{thm:sparse} it would follow from a suitable upper bound at sparse times. The predicted exponent $1/3$ and matching upper bounds are open; we know of no nontrivial upper bound on $D(t)$. For $\mathrm{SU}(N)$ with $N\ge3$ it remains to prove that $D(t)\to\infty$ at all times. It would also be interesting to treat other representations, finite temperature, and other integrable chains with non-abelian symmetry.
+
+\begin{thebibliography}{99}
+\bibitem{AD26} D.~Ampelogiannis and B.~Doyon, \emph{Rigorous bound on hydrodynamic diffusion for chaotic open spin chains}, J. Stat. Phys. \textbf{193} (2026), 92; arXiv:2501.07749.
+
+\bibitem{BS10} M.~Bal\'azs and T.~Sepp\"al\"ainen, \emph{Order of current variance and diffusivity in the asymmetric simple exclusion process}, Ann. of Math. \textbf{171} (2010), 1237--1265; arXiv:math/0608400.
+
+\bibitem{B93} D.~Bernard, \emph{An introduction to Yangian symmetries}, Int. J. Mod. Phys. B \textbf{7} (1993), 3517--3530; arXiv:hep-th/9211133.
+
+\bibitem{BG14} C.~Bernardin and P.~Gon\c{c}alves, \emph{Anomalous fluctuations for a perturbed Hamiltonian system with exponential interactions}, Comm. Math. Phys. \textbf{325} (2014), 291--332; arXiv:1205.1879.
+
+\bibitem{B21} B.~Bertini, F.~Heidrich-Meisner, C.~Karrasch, T.~Prosen, R.~Steinigeweg and M.~\v{Z}nidari\v{c}, \emph{Finite-temperature transport in one-dimensional quantum lattice models}, Rev. Mod. Phys. \textbf{93} (2021), 025003; arXiv:2003.03334.
+
+\bibitem{BGI21} V.~B.~Bulchandani, S.~Gopalakrishnan and E.~Ilievski, \emph{Superdiffusion in spin chains}, J. Stat. Mech. (2021), 084001; arXiv:2103.01976.
+
+\bibitem{D22} B.~Doyon, \emph{Diffusion and superdiffusion from hydrodynamic projections}, J. Stat. Phys. \textbf{186} (2022), 25; arXiv:1912.01551.
+
+\bibitem{DM20} M.~Dupont and J.~E.~Moore, \emph{Universal spin dynamics in infinite-temperature one-dimensional quantum magnets}, Phys. Rev. B \textbf{101} (2020), 121106; arXiv:1907.12115.
+
+\bibitem{F96} L.~D.~Faddeev, \emph{How algebraic Bethe ansatz works for integrable model}, arXiv:hep-th/9605187.
+
+\bibitem{GV19} S.~Gopalakrishnan and R.~Vasseur, \emph{Kinetic theory of spin diffusion and superdiffusion in $XXZ$ spin chains}, Phys. Rev. Lett. \textbf{122} (2019), 127202; arXiv:1812.02701.
+
+\bibitem{IDGVW21} E.~Ilievski, J.~De Nardis, S.~Gopalakrishnan, R.~Vasseur and B.~Ware, \emph{Superuniversality of superdiffusion}, Phys. Rev. X \textbf{11} (2021), 031023; arXiv:2009.08425.
+
+\bibitem{IDMP18} E.~Ilievski, J.~De Nardis, M.~Medenjak and T.~Prosen, \emph{Superdiffusion in one-dimensional quantum lattice models}, Phys. Rev. Lett. \textbf{121} (2018), 230602; arXiv:1806.03288.
+
+\bibitem{IMP15} E.~Ilievski, M.~Medenjak and T.~Prosen, \emph{Quasilocal conserved operators in the isotropic Heisenberg spin-$1/2$ chain}, Phys. Rev. Lett. \textbf{115} (2015), 120601; arXiv:1506.05049.
+
+\bibitem{IMPZ16} E.~Ilievski, M.~Medenjak, T.~Prosen and L.~Zadnik, \emph{Quasilocal charges in integrable lattice systems}, J. Stat. Mech. (2016), 064008; arXiv:1603.00440.
+
+\bibitem{IP13} E.~Ilievski and T.~Prosen, \emph{Thermodynamic bounds on Drude weights in terms of almost-conserved quantities}, Comm. Math. Phys. \textbf{318} (2013), 809--830; arXiv:1111.3830.
+
+\bibitem{LQSY04} C.~Landim, J.~Quastel, M.~Salmhofer and H.-T.~Yau, \emph{Superdiffusivity of asymmetric exclusion process in dimensions one and two}, Comm. Math. Phys. \textbf{244} (2004), 455--481; arXiv:math/0201317.
+
+\bibitem{LZP19} M.~Ljubotina, M.~\v{Z}nidari\v{c} and T.~Prosen, \emph{Kardar--Parisi--Zhang physics in the quantum Heisenberg magnet}, Phys. Rev. Lett. \textbf{122} (2019), 210602; arXiv:1903.01329.
+
+\bibitem{MKP17} M.~Medenjak, C.~Karrasch and T.~Prosen, \emph{Lower bounding diffusion constant by the curvature of Drude weight}, Phys. Rev. Lett. \textbf{119} (2017), 080602; arXiv:1702.04677.
+
+\bibitem{MDSVPZ26} C.~P.~Moca, B.~D\'ora, D.~Sticlet, A.~Valli, T.~Prosen and G.~Zar\'and, \emph{Dynamic scaling and Family--Vicsek universality in $\mathrm{SU}(N)$ quantum spin chains}, Phys. Rev. B \textbf{113} (2026), L020405; arXiv:2503.21454.
+
+\bibitem{P14} T.~Prosen, \emph{Lower bounds on high-temperature diffusion constants from quadratically extensive almost-conserved operators}, Phys. Rev. E \textbf{89} (2014), 012142; arXiv:1310.8629.
+
+\bibitem{PC00} T.~Prosen and D.~K.~Campbell, \emph{Momentum conservation implies anomalous energy transport in 1D classical lattices}, Phys. Rev. Lett. \textbf{84} (2000), 2857--2860; arXiv:chao-dyn/9908021.
+
+\bibitem{QV07} J.~Quastel and B.~Valk\'o, \emph{$t^{1/3}$ superdiffusivity of finite-range asymmetric exclusion processes on $\mathbb Z$}, Comm. Math. Phys. \textbf{273} (2007), 379--394; arXiv:math/0605266.
+
+\bibitem{Sch21} A.~Scheie, N.~E.~Sherman, M.~Dupont, S.~E.~Nagler, M.~B.~Stone, G.~E.~Granroth, J.~E.~Moore and D.~A.~Tennant, \emph{Detection of Kardar--Parisi--Zhang hydrodynamics in a quantum Heisenberg spin-$1/2$ chain}, Nat. Phys. \textbf{17} (2021), 726--730; arXiv:2009.13535.
+
+\bibitem{XXX26} Sisyphus-usiy, \emph{Stationary KPZ in the XXX chain: research notes R17--R26}, Zenodo (2026), \href{https://doi.org/10.5281/zenodo.24648804}{doi:10.5281/zenodo.24648804}.
+
+\bibitem{TM26} \emph{Prove a superdiffusive absolute spin moment for the infinite Heisenberg chain}, pull request 751 in the repository \texttt{tomato414941/truth-mines}, merged on 17 December 2026, \url{https://github.com/tomato414941/truth-mines/pull/751}.
+
+\bibitem{Wei22} D.~Wei, A.~Rubio-Abadal, B.~Ye, F.~Machado, J.~Kemp, K.~Srakaew, S.~Hollerith, J.~Rui, S.~Gopalakrishnan, N.~Y.~Yao, I.~Bloch and J.~Zeiher, \emph{Quantum gas microscopy of Kardar--Parisi--Zhang superdiffusion}, Science \textbf{376} (2022), 716--720; arXiv:2107.00038.
+
+\bibitem{Y22} B.~Ye, F.~Machado, J.~Kemp, R.~B.~Hutson and N.~Y.~Yao, \emph{Universal Kardar--Parisi--Zhang dynamics in integrable quantum systems}, Phys. Rev. Lett. \textbf{129} (2022), 230602; arXiv:2205.02853.
+
+\bibitem{Z11} M.~\v{Z}nidari\v{c}, \emph{Spin transport in a one-dimensional anisotropic Heisenberg model}, Phys. Rev. Lett. \textbf{106} (2011), 220601; arXiv:1103.4094.
+\end{thebibliography}
+\end{document}

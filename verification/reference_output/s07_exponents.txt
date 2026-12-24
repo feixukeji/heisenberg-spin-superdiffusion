@@ -1,0 +1,13 @@
+2 - sqrt(3) = 0.267949   1/(1-2b) = 2.1547
+zeta=0.000  b_zeta=0.2679  residual 3e-16
+zeta=0.100  b_zeta=0.2845  residual 1e-16
+zeta=0.200  b_zeta=0.3033  residual -2e-16
+zeta=0.250  b_zeta=0.3139  residual 6e-17
+zeta=0.333  b_zeta=0.3333  residual -1e-16
+exponents of Theorems 1.4 and 13.5 admissible on a grid: True True
+t=1e+02  E(t)/asymptotic = 0.7053
+t=1e+04  E(t)/asymptotic = 0.9140
+t=1e+06  E(t)/asymptotic = 0.9750
+t=1e+08  E(t)/asymptotic = 0.9927
+65 l E(t)/t^2 at the smallest admissible l, t = 1e3..1e8: [11.26  2.27  0.86  1.4   1.69  1.85]
+PASS

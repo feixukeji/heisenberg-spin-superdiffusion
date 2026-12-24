@@ -1,0 +1,4 @@
+autocorrelation formula and sum f_b = b^2: ok
+weight v (total mass 1, support in (l, l+3b-1), differences of two windows): ok
+max [v_b - E - 8 (b'/b)^2 v_{2b'}] / c(0) = -5.97490716687819e-06 (must be <= 0)
+PASS

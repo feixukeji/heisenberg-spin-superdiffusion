@@ -1,0 +1,4 @@
+Y(t) - Y = F(t) - int G: 1.537224610123908e-15   size of Y(t) - Y: 0.28188779896166366
+norm of sum (P_y x S_y)^3: 0.0
+norm of sum (P_y x j_y)^3: 0.0
+PASS

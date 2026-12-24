@@ -1,0 +1,10 @@
+(a,b)=(2,2) unitarity/exchange/omega/invariance/F          max error 2.2e-16
+(a,b)=(2,3) unitarity/exchange/omega/invariance/F          max error 6.7e-16
+(a,b)=(3,3) unitarity/exchange/omega/invariance/F          max error 8.9e-16
+(a,b)=(3,4) unitarity/exchange/omega/invariance/F          max error 2.7e-15
+(a,b)=(2,5) unitarity/exchange/omega/invariance/F          max error 7.4e-16
+(a,b)=(4,4) unitarity/exchange/omega/invariance/F          max error 1.3e-15
+N=6: T, That and adjoints commute pairwise                 max error 1.3e-15
+N=6: they commute with H and M                             max error 4.6e-16
+j_0 (S^z_0 + S^z_1) = 0                                    max error 0.0e+00
+PASS

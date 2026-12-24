@@ -1,0 +1,8 @@
+min D(t)/ln t = 1.977174351102574 (at least 1/5)
+T_j = 16   D(T_j)/ln T_j = 2.226 (at most 3)
+T_j = 256   D(T_j)/ln T_j = 2.016 (at most 3)
+T_j = 65536   D(T_j)/ln T_j = 2.000 (at most 3)
+T_j = 4294967296   D(T_j)/ln T_j = 2.000 (at most 3)
+T_j = 18446744073709551616   D(T_j)/ln T_j = 2.000 (at most 3)
+min over admissible l of 65 l E(t)/t^2 = 69.61447999730058 (at least 1; G_t omitted)
+PASS

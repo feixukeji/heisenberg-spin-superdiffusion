@@ -1,0 +1,20 @@
+a=2 lambda=0.370  computed -0.14312871  formula 0.14312885
+a=2 lambda=1.000  computed -0.12499987  formula 0.12500000
+a=2 lambda=3.800  computed -0.00797000  formula 0.00797001
+a=3 lambda=0.370  computed -0.08659071  formula 0.08659085
+a=3 lambda=1.500  computed -0.09876527  formula 0.09876543
+a=3 lambda=5.700  computed -0.00629728  formula 0.00629729
+a=4 lambda=0.370  computed -0.05404936  formula 0.05404950
+a=4 lambda=2.000  computed -0.07812480  formula 0.07812500
+a=4 lambda=7.600  computed -0.00498124  formula 0.00498126
+a=5 lambda=0.370  computed -0.03628105  formula 0.03628119
+a=5 lambda=2.500  computed -0.06399976  formula 0.06400000
+a=5 lambda=9.500  computed -0.00408063  formula 0.00408065
+a=6 lambda=0.370  computed -0.02585345  formula 0.02585359
+a=6 lambda=3.000  computed -0.05401206  formula 0.05401235
+a=6 lambda=11.400  computed -0.00344381  formula 0.00344383
+a=7 lambda=0.370  computed -0.01929138  formula 0.01929152
+a=7 lambda=3.500  computed -0.04664690  formula 0.04664723
+a=7 lambda=13.300  computed -0.00297421  formula 0.00297423
+largest relative deviation 7.00619792826096e-06 (order x^2)
+PASS
