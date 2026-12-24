@@ -333,7 +333,6 @@ lemma sqrtE_ring_sub {N : ℕ} [NeZero N] (hN : 3 ≤ N) (s t : ℝ) :
 
 /-- For the infinite chain, the inequalities of Theorem 6.1 with explicit threshold of the
 order of `e^400` (the threshold also depends on the constant `Wc`). -/
-(the threshold also depends on the constant `Wc`). -/
 theorem adm_Dinf : Adm Dinf := by
   have hquad : ∀ t, 0 ≤ t → tD Dinf t ≤ t ^ 2 / 8 := fun t ht =>
     le_of_tendsto (Nn_tendsto ht) (Eventually.of_forall fun n =>
