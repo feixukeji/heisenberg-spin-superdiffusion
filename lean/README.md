@@ -53,4 +53,4 @@ To check that the formal statements say what the paper says, read `Superdiffusio
 
 The proofs of the inequalities on the ring use an abstract structure `SpinRing` (`Basic.lean`) that records the algebra of the spin operators, a trace inner product and two symmetries. `Model.lean` constructs it from matrices.
 
-The following are not formalised: the identity (1.2) for the mean-square displacement, Theorem 1.1, Theorem 1.5 and Sections 8 to 12, and in Section 13 the Propositions 13.3 and 13.7 and Theorems 13.4 and 13.5.
+The following are not formalised: the identity (1.2) for the second moment, Theorem 1.1, Theorem 1.5 and Sections 8 to 12, and in Section 13 the Propositions 13.3 and 13.7 and Theorems 13.4 and 13.5.
