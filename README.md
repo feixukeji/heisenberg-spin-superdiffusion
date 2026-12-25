@@ -54,6 +54,13 @@ bash run_all.sh 4      # number of parallel jobs
 
 This needs Python 3 with NumPy and SciPy (reference run: Python 3.11.11, NumPy 2.3.5, SciPy 1.17.1). On one core of an AMD EPYC 9575F the 18 scripts took 1.6 minutes in total, the longest 27 seconds, with a peak memory of 1.9 GB. With more jobs the run is shorter and needs more memory.
 
+## Changes in version 3
+
+- Section 1.4 describes two manuscripts of F.-Y. Kuang and H.-M. Yu, public since 22 December 2026 ([PC-2169](https://github.com/fykuang02/PC-2169), [PC-2263](https://github.com/fykuang02/PC-2263)). They contain power-law lower bounds with the exponents 6/5 and 3−√3 for averages and maxima of t D(t), and the bound D(t) ≥ c ln t. The statement of what is new is revised accordingly, and the open problems mention their upper bound.
+- The preprint of T. Tanaka ([Hexagon:2612.04305](https://hexagonmath.org/abs/2612.04305)) is cited.
+
+The results and proofs are unchanged.
+
 ## Changes in version 2
 
 - New title. Version 1 was called "Spin superdiffusion in the infinite-temperature Heisenberg chain: the diffusion constant is infinite".
